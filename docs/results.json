@@ -1,0 +1,1942 @@
+{
+ "label": {
+  "t_thresh": 4.0,
+  "cloud_max": 30.0,
+  "wind_max": 10.0
+ },
+ "baseline_threshold_c": 3.0,
+ "n_points": 92,
+ "n_point_nights": 63756,
+ "winters": [
+  "2017-18",
+  "2018-19",
+  "2019-20",
+  "2020-21",
+  "2021-22",
+  "2022-23",
+  "2023-24",
+  "2024-25",
+  "2025-26"
+ ],
+ "features": [
+  "fc_tmin",
+  "fc_dpd_at_min",
+  "fc_cloud",
+  "fc_cloud_low",
+  "fc_wind",
+  "fc_rh_evening",
+  "fc_tmin_prev",
+  "doy_sin",
+  "doy_cos",
+  "elevation_m"
+ ],
+ "folds": [
+  {
+   "winter": "2017-18",
+   "threshold": 0.185,
+   "train_baseline_calls": 966,
+   "train_base_rate": 0.014380999435347262,
+   "baseline": {
+    "all": {
+     "positives": 22,
+     "caught": 1,
+     "calls": 18,
+     "false_calls": 17,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "paala": {
+    "all": {
+     "positives": 22,
+     "caught": 3,
+     "calls": 24,
+     "false_calls": 21,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.2": {
+    "all": {
+     "positives": 22,
+     "caught": 3,
+     "calls": 24,
+     "false_calls": 21,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.3": {
+    "all": {
+     "positives": 22,
+     "caught": 2,
+     "calls": 16,
+     "false_calls": 14,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.5": {
+    "all": {
+     "positives": 22,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "brier_all": {
+    "n": 7084,
+    "paala": 20.833263219746684,
+    "baseline": 43.0,
+    "climatology": 22.83230034232072
+   },
+   "brier_pilot": {
+    "n": 616,
+    "paala": 2.045256139536075,
+    "baseline": 2.0,
+    "climatology": 2.0698728994304374
+   }
+  },
+  {
+   "winter": "2018-19",
+   "threshold": 0.23,
+   "train_baseline_calls": 885,
+   "train_base_rate": 0.012192970073404856,
+   "baseline": {
+    "all": {
+     "positives": 146,
+     "caught": 29,
+     "calls": 99,
+     "false_calls": 70,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 28,
+     "caught": 2,
+     "calls": 2,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "paala": {
+    "all": {
+     "positives": 146,
+     "caught": 42,
+     "calls": 143,
+     "false_calls": 101,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 28,
+     "caught": 5,
+     "calls": 9,
+     "false_calls": 4,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.2": {
+    "all": {
+     "positives": 146,
+     "caught": 47,
+     "calls": 171,
+     "false_calls": 124,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 28,
+     "caught": 9,
+     "calls": 14,
+     "false_calls": 5,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.3": {
+    "all": {
+     "positives": 146,
+     "caught": 34,
+     "calls": 84,
+     "false_calls": 50,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 28,
+     "caught": 4,
+     "calls": 5,
+     "false_calls": 1,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.5": {
+    "all": {
+     "positives": 146,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 28,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "brier_all": {
+    "n": 7084,
+    "paala": 115.9115365200612,
+    "baseline": 194.0,
+    "climatology": 143.49282052865613
+   },
+   "brier_pilot": {
+    "n": 616,
+    "paala": 21.056539477590402,
+    "baseline": 26.0,
+    "climatology": 27.408773483723273
+   }
+  },
+  {
+   "winter": "2019-20",
+   "threshold": 0.205,
+   "train_baseline_calls": 807,
+   "train_base_rate": 0.013445793337097684,
+   "baseline": {
+    "all": {
+     "positives": 75,
+     "caught": 33,
+     "calls": 177,
+     "false_calls": 144,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 12,
+     "caught": 5,
+     "calls": 14,
+     "false_calls": 9,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "paala": {
+    "all": {
+     "positives": 75,
+     "caught": 35,
+     "calls": 163,
+     "false_calls": 128,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 12,
+     "caught": 7,
+     "calls": 17,
+     "false_calls": 10,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.2": {
+    "all": {
+     "positives": 75,
+     "caught": 38,
+     "calls": 179,
+     "false_calls": 141,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 12,
+     "caught": 7,
+     "calls": 17,
+     "false_calls": 10,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.3": {
+    "all": {
+     "positives": 75,
+     "caught": 33,
+     "calls": 143,
+     "false_calls": 110,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 12,
+     "caught": 7,
+     "calls": 16,
+     "false_calls": 9,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.5": {
+    "all": {
+     "positives": 75,
+     "caught": 25,
+     "calls": 116,
+     "false_calls": 91,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 12,
+     "caught": 4,
+     "calls": 13,
+     "false_calls": 9,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "brier_all": {
+    "n": 7084,
+    "paala": 128.98575475972171,
+    "baseline": 377.0,
+    "climatology": 74.26384281479392
+   },
+   "brier_pilot": {
+    "n": 616,
+    "paala": 12.43885358738141,
+    "baseline": 33.0,
+    "climatology": 11.788667204723446
+   }
+  },
+  {
+   "winter": "2020-21",
+   "threshold": 0.19,
+   "train_baseline_calls": 852,
+   "train_base_rate": 0.012192970073404856,
+   "baseline": {
+    "all": {
+     "positives": 146,
+     "caught": 56,
+     "calls": 132,
+     "false_calls": 76,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 29,
+     "caught": 6,
+     "calls": 13,
+     "false_calls": 7,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "paala": {
+    "all": {
+     "positives": 146,
+     "caught": 64,
+     "calls": 163,
+     "false_calls": 99,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 29,
+     "caught": 11,
+     "calls": 20,
+     "false_calls": 9,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.2": {
+    "all": {
+     "positives": 146,
+     "caught": 64,
+     "calls": 163,
+     "false_calls": 99,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 29,
+     "caught": 11,
+     "calls": 20,
+     "false_calls": 9,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.3": {
+    "all": {
+     "positives": 146,
+     "caught": 47,
+     "calls": 85,
+     "false_calls": 38,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 29,
+     "caught": 8,
+     "calls": 12,
+     "false_calls": 4,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.5": {
+    "all": {
+     "positives": 146,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 29,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "brier_all": {
+    "n": 7084,
+    "paala": 102.4559641619455,
+    "baseline": 174.0,
+    "climatology": 143.49282052865613
+   },
+   "brier_pilot": {
+    "n": 616,
+    "paala": 19.804161034667754,
+    "baseline": 31.0,
+    "climatology": 28.38438754357646
+   }
+  },
+  {
+   "winter": "2021-22",
+   "threshold": 0.195,
+   "train_baseline_calls": 904,
+   "train_base_rate": 0.013481084133258046,
+   "baseline": {
+    "all": {
+     "positives": 73,
+     "caught": 42,
+     "calls": 80,
+     "false_calls": 38,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 9,
+     "calls": 12,
+     "false_calls": 3,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "paala": {
+    "all": {
+     "positives": 73,
+     "caught": 40,
+     "calls": 73,
+     "false_calls": 33,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 10,
+     "calls": 13,
+     "false_calls": 3,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.2": {
+    "all": {
+     "positives": 73,
+     "caught": 40,
+     "calls": 73,
+     "false_calls": 33,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 10,
+     "calls": 13,
+     "false_calls": 3,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.3": {
+    "all": {
+     "positives": 73,
+     "caught": 22,
+     "calls": 42,
+     "false_calls": 20,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 5,
+     "calls": 8,
+     "false_calls": 3,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.5": {
+    "all": {
+     "positives": 73,
+     "caught": 1,
+     "calls": 3,
+     "false_calls": 2,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "brier_all": {
+    "n": 7084,
+    "paala": 50.54454529456878,
+    "baseline": 68.0,
+    "climatology": 72.31920525127045
+   },
+   "brier_pilot": {
+    "n": 616,
+    "paala": 8.873284413683082,
+    "baseline": 8.0,
+    "climatology": 13.73448125598409
+   }
+  },
+  {
+   "winter": "2022-23",
+   "threshold": 0.195,
+   "train_baseline_calls": 755,
+   "train_base_rate": 0.010322557876905702,
+   "baseline": {
+    "all": {
+     "positives": 252,
+     "caught": 129,
+     "calls": 229,
+     "false_calls": 100,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 51,
+     "caught": 19,
+     "calls": 22,
+     "false_calls": 3,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "paala": {
+    "all": {
+     "positives": 252,
+     "caught": 125,
+     "calls": 201,
+     "false_calls": 76,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 51,
+     "caught": 18,
+     "calls": 26,
+     "false_calls": 8,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.2": {
+    "all": {
+     "positives": 252,
+     "caught": 125,
+     "calls": 201,
+     "false_calls": 76,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 51,
+     "caught": 18,
+     "calls": 26,
+     "false_calls": 8,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.3": {
+    "all": {
+     "positives": 252,
+     "caught": 7,
+     "calls": 7,
+     "false_calls": 0,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 51,
+     "caught": 1,
+     "calls": 1,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.5": {
+    "all": {
+     "positives": 252,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 51,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "brier_all": {
+    "n": 7084,
+    "paala": 164.06172675893836,
+    "baseline": 199.0,
+    "climatology": 247.55226787478816
+   },
+   "brier_pilot": {
+    "n": 616,
+    "paala": 34.05935029009001,
+    "baseline": 27.0,
+    "climatology": 50.0127371004468
+   }
+  },
+  {
+   "winter": "2023-24",
+   "threshold": 0.28,
+   "train_baseline_calls": 885,
+   "train_base_rate": 0.014504517221908526,
+   "baseline": {
+    "all": {
+     "positives": 15,
+     "caught": 3,
+     "calls": 99,
+     "false_calls": 96,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 0,
+     "caught": 0,
+     "calls": 7,
+     "false_calls": 7,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "paala": {
+    "all": {
+     "positives": 15,
+     "caught": 2,
+     "calls": 9,
+     "false_calls": 7,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 0,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.2": {
+    "all": {
+     "positives": 15,
+     "caught": 3,
+     "calls": 23,
+     "false_calls": 20,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 0,
+     "caught": 0,
+     "calls": 1,
+     "false_calls": 1,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.3": {
+    "all": {
+     "positives": 15,
+     "caught": 2,
+     "calls": 9,
+     "false_calls": 7,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 0,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.5": {
+    "all": {
+     "positives": 15,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 0,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "brier_all": {
+    "n": 7084,
+    "paala": 15.396061044292178,
+    "baseline": 127.0,
+    "climatology": 16.05520362789384
+   },
+   "brier_pilot": {
+    "n": 616,
+    "paala": 0.3024109573284162,
+    "baseline": 8.0,
+    "climatology": 0.1295947082218349
+   }
+  },
+  {
+   "winter": "2024-25",
+   "threshold": 0.225,
+   "train_baseline_calls": 960,
+   "train_base_rate": 0.014504517221908526,
+   "baseline": {
+    "all": {
+     "positives": 15,
+     "caught": 5,
+     "calls": 24,
+     "false_calls": 19,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 2,
+     "false_calls": 2,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "paala": {
+    "all": {
+     "positives": 15,
+     "caught": 5,
+     "calls": 56,
+     "false_calls": 51,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 3,
+     "false_calls": 3,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.2": {
+    "all": {
+     "positives": 15,
+     "caught": 5,
+     "calls": 69,
+     "false_calls": 64,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 3,
+     "false_calls": 3,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.3": {
+    "all": {
+     "positives": 15,
+     "caught": 4,
+     "calls": 34,
+     "false_calls": 30,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 2,
+     "false_calls": 2,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.5": {
+    "all": {
+     "positives": 15,
+     "caught": 0,
+     "calls": 1,
+     "false_calls": 1,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 2,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "brier_all": {
+    "n": 7084,
+    "paala": 20.307042525670028,
+    "baseline": 33.0,
+    "climatology": 16.055203627893842
+   },
+   "brier_pilot": {
+    "n": 616,
+    "paala": 2.303198716655907,
+    "baseline": 4.0,
+    "climatology": 2.0715766393342006
+   }
+  },
+  {
+   "winter": "2025-26",
+   "threshold": 0.18,
+   "train_baseline_calls": 858,
+   "train_base_rate": 0.013128176171654432,
+   "baseline": {
+    "all": {
+     "positives": 93,
+     "caught": 51,
+     "calls": 126,
+     "false_calls": 75,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 9,
+     "calls": 19,
+     "false_calls": 10,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "paala": {
+    "all": {
+     "positives": 93,
+     "caught": 33,
+     "calls": 78,
+     "false_calls": 45,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 5,
+     "calls": 14,
+     "false_calls": 9,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.2": {
+    "all": {
+     "positives": 93,
+     "caught": 33,
+     "calls": 77,
+     "false_calls": 44,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 5,
+     "calls": 13,
+     "false_calls": 8,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.3": {
+    "all": {
+     "positives": 93,
+     "caught": 25,
+     "calls": 57,
+     "false_calls": 32,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 4,
+     "calls": 10,
+     "false_calls": 6,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "p>=0.5": {
+    "all": {
+     "positives": 93,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 92,
+     "n_nights": 7084
+    },
+    "pilot": {
+     "positives": 14,
+     "caught": 0,
+     "calls": 0,
+     "false_calls": 0,
+     "n_points": 8,
+     "n_nights": 616
+    }
+   },
+   "brier_all": {
+    "n": 7084,
+    "paala": 73.8105444703368,
+    "baseline": 132.0,
+    "climatology": 91.77907961603611
+   },
+   "brier_pilot": {
+    "n": 616,
+    "paala": 11.536074955478728,
+    "baseline": 16.0,
+    "climatology": 13.738578057103576
+   }
+  }
+ ],
+ "pooled": {
+  "baseline": {
+   "all": {
+    "positives": 837,
+    "caught": 349,
+    "calls": 984,
+    "false_calls": 635,
+    "n_nights": 63756,
+    "n_points": 92,
+    "caught_pct": 41.696535244922345,
+    "false_per_farmer_season": 0.7669082125603864,
+    "caught_per_farmer_season": 0.4214975845410628,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 152,
+    "caught": 50,
+    "calls": 91,
+    "false_calls": 41,
+    "n_nights": 5544,
+    "n_points": 8,
+    "caught_pct": 32.89473684210526,
+    "false_per_farmer_season": 0.5694444444444444,
+    "caught_per_farmer_season": 0.6944444444444444,
+    "positives_per_farmer_season": 2.111111111111111
+   }
+  },
+  "paala": {
+   "all": {
+    "positives": 837,
+    "caught": 349,
+    "calls": 910,
+    "false_calls": 561,
+    "n_nights": 63756,
+    "n_points": 92,
+    "caught_pct": 41.696535244922345,
+    "false_per_farmer_season": 0.677536231884058,
+    "caught_per_farmer_season": 0.4214975845410628,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 152,
+    "caught": 56,
+    "calls": 102,
+    "false_calls": 46,
+    "n_nights": 5544,
+    "n_points": 8,
+    "caught_pct": 36.8421052631579,
+    "false_per_farmer_season": 0.6388888888888888,
+    "caught_per_farmer_season": 0.7777777777777778,
+    "positives_per_farmer_season": 2.111111111111111
+   }
+  },
+  "p>=0.2": {
+   "all": {
+    "positives": 837,
+    "caught": 358,
+    "calls": 980,
+    "false_calls": 622,
+    "n_nights": 63756,
+    "n_points": 92,
+    "caught_pct": 42.77180406212664,
+    "false_per_farmer_season": 0.751207729468599,
+    "caught_per_farmer_season": 0.4323671497584541,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 152,
+    "caught": 60,
+    "calls": 107,
+    "false_calls": 47,
+    "n_nights": 5544,
+    "n_points": 8,
+    "caught_pct": 39.473684210526315,
+    "false_per_farmer_season": 0.6527777777777778,
+    "caught_per_farmer_season": 0.8333333333333334,
+    "positives_per_farmer_season": 2.111111111111111
+   }
+  },
+  "p>=0.3": {
+   "all": {
+    "positives": 837,
+    "caught": 176,
+    "calls": 477,
+    "false_calls": 301,
+    "n_nights": 63756,
+    "n_points": 92,
+    "caught_pct": 21.02747909199522,
+    "false_per_farmer_season": 0.3635265700483092,
+    "caught_per_farmer_season": 0.21256038647342995,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 152,
+    "caught": 29,
+    "calls": 54,
+    "false_calls": 25,
+    "n_nights": 5544,
+    "n_points": 8,
+    "caught_pct": 19.07894736842105,
+    "false_per_farmer_season": 0.3472222222222222,
+    "caught_per_farmer_season": 0.4027777777777778,
+    "positives_per_farmer_season": 2.111111111111111
+   }
+  },
+  "p>=0.5": {
+   "all": {
+    "positives": 837,
+    "caught": 26,
+    "calls": 120,
+    "false_calls": 94,
+    "n_nights": 63756,
+    "n_points": 92,
+    "caught_pct": 3.106332138590203,
+    "false_per_farmer_season": 0.11352657004830918,
+    "caught_per_farmer_season": 0.03140096618357488,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 152,
+    "caught": 4,
+    "calls": 13,
+    "false_calls": 9,
+    "n_nights": 5544,
+    "n_points": 8,
+    "caught_pct": 2.6315789473684212,
+    "false_per_farmer_season": 0.125,
+    "caught_per_farmer_season": 0.05555555555555555,
+    "positives_per_farmer_season": 2.111111111111111
+   }
+  }
+ },
+ "headline": {
+  "baseline": {
+   "all": {
+    "positives": 93,
+    "caught": 51,
+    "calls": 126,
+    "false_calls": 75,
+    "n_nights": 7084,
+    "n_points": 92,
+    "caught_pct": 54.83870967741935,
+    "false_per_farmer_season": 0.8152173913043478,
+    "caught_per_farmer_season": 0.5543478260869565,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 14,
+    "caught": 9,
+    "calls": 19,
+    "false_calls": 10,
+    "n_nights": 616,
+    "n_points": 8,
+    "caught_pct": 64.28571428571429,
+    "false_per_farmer_season": 1.25,
+    "caught_per_farmer_season": 1.125,
+    "positives_per_farmer_season": 1.75
+   }
+  },
+  "paala": {
+   "all": {
+    "positives": 93,
+    "caught": 33,
+    "calls": 78,
+    "false_calls": 45,
+    "n_nights": 7084,
+    "n_points": 92,
+    "caught_pct": 35.483870967741936,
+    "false_per_farmer_season": 0.4891304347826087,
+    "caught_per_farmer_season": 0.358695652173913,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 14,
+    "caught": 5,
+    "calls": 14,
+    "false_calls": 9,
+    "n_nights": 616,
+    "n_points": 8,
+    "caught_pct": 35.714285714285715,
+    "false_per_farmer_season": 1.125,
+    "caught_per_farmer_season": 0.625,
+    "positives_per_farmer_season": 1.75
+   }
+  },
+  "p>=0.2": {
+   "all": {
+    "positives": 93,
+    "caught": 33,
+    "calls": 77,
+    "false_calls": 44,
+    "n_nights": 7084,
+    "n_points": 92,
+    "caught_pct": 35.483870967741936,
+    "false_per_farmer_season": 0.4782608695652174,
+    "caught_per_farmer_season": 0.358695652173913,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 14,
+    "caught": 5,
+    "calls": 13,
+    "false_calls": 8,
+    "n_nights": 616,
+    "n_points": 8,
+    "caught_pct": 35.714285714285715,
+    "false_per_farmer_season": 1.0,
+    "caught_per_farmer_season": 0.625,
+    "positives_per_farmer_season": 1.75
+   }
+  },
+  "p>=0.3": {
+   "all": {
+    "positives": 93,
+    "caught": 25,
+    "calls": 57,
+    "false_calls": 32,
+    "n_nights": 7084,
+    "n_points": 92,
+    "caught_pct": 26.881720430107528,
+    "false_per_farmer_season": 0.34782608695652173,
+    "caught_per_farmer_season": 0.2717391304347826,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 14,
+    "caught": 4,
+    "calls": 10,
+    "false_calls": 6,
+    "n_nights": 616,
+    "n_points": 8,
+    "caught_pct": 28.571428571428573,
+    "false_per_farmer_season": 0.75,
+    "caught_per_farmer_season": 0.5,
+    "positives_per_farmer_season": 1.75
+   }
+  },
+  "p>=0.5": {
+   "all": {
+    "positives": 93,
+    "caught": 0,
+    "calls": 0,
+    "false_calls": 0,
+    "n_nights": 7084,
+    "n_points": 92,
+    "caught_pct": 0.0,
+    "false_per_farmer_season": 0.0,
+    "caught_per_farmer_season": 0.0,
+    "positives_per_farmer_season": 1.0108695652173914
+   },
+   "pilot": {
+    "positives": 14,
+    "caught": 0,
+    "calls": 0,
+    "false_calls": 0,
+    "n_nights": 616,
+    "n_points": 8,
+    "caught_pct": 0.0,
+    "false_per_farmer_season": 0.0,
+    "caught_per_farmer_season": 0.0,
+    "positives_per_farmer_season": 1.75
+   }
+  }
+ },
+ "brier": {
+  "all": {
+   "paala": 0.010858686849163706,
+   "baseline": 0.021127423301336344,
+   "climatology": 0.012984546461702573,
+   "bss_paala": 0.1637222847027433,
+   "bss_baseline": -0.6271206209358853
+  },
+  "pilot": {
+   "paala": 0.02027762077424455,
+   "baseline": 0.02795815295815296,
+   "climatology": 0.026936989338481983,
+   "bss_paala": 0.24722022496864227,
+   "bss_baseline": -0.03790934491005449
+  }
+ },
+ "brier_headline": {
+  "all": {
+   "paala": 0.010419331517551778,
+   "baseline": 0.018633540372670808,
+   "climatology": 0.012955827162060434,
+   "bss_paala": 0.19578029351429416,
+   "bss_baseline": -0.4382362576769214
+  },
+  "pilot": {
+   "paala": 0.01872739440824469,
+   "baseline": 0.025974025974025976,
+   "climatology": 0.022302886456336973,
+   "bss_paala": 0.16031521548083616,
+   "bss_baseline": -0.16460378457631952
+  }
+ },
+ "bootstrap": {
+  "all": {
+   "n_boot": 5000,
+   "caught_pct_diff_ci95": [
+    -6.993703639813697,
+    5.484693877551017
+   ],
+   "false_per_farmer_diff_ci95": [
+    -0.3695652173913043,
+    0.15341183574879186
+   ],
+   "frac_boot_paala_more_caught": 0.5018,
+   "frac_boot_paala_fewer_false": 0.7482
+  },
+  "pilot": {
+   "n_boot": 5000,
+   "caught_pct_diff_ci95": [
+    -6.666666666666664,
+    13.610139860139851
+   ],
+   "false_per_farmer_diff_ci95": [
+    -0.2222222222222222,
+    0.3055555555555556
+   ],
+   "frac_boot_paala_more_caught": 0.7712,
+   "frac_boot_paala_fewer_false": 0.2768
+  }
+ },
+ "winters_paala_better_caught_and_not_more_false": [
+  "2019-20"
+ ],
+ "curve_pooled": {
+  "0.02": {
+   "positives": 837,
+   "caught": 357,
+   "calls": 3055,
+   "false_calls": 2698,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 42.65232974910394,
+   "false_per_farmer_season": 3.258454106280193,
+   "caught_per_farmer_season": 0.4311594202898551,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.04": {
+   "positives": 837,
+   "caught": 397,
+   "calls": 2355,
+   "false_calls": 1958,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 47.43130227001195,
+   "false_per_farmer_season": 2.364734299516908,
+   "caught_per_farmer_season": 0.47946859903381644,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.06": {
+   "positives": 837,
+   "caught": 393,
+   "calls": 1996,
+   "false_calls": 1603,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 46.95340501792115,
+   "false_per_farmer_season": 1.9359903381642511,
+   "caught_per_farmer_season": 0.4746376811594203,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.08": {
+   "positives": 837,
+   "caught": 404,
+   "calls": 1634,
+   "false_calls": 1230,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 48.267622461170845,
+   "false_per_farmer_season": 1.4855072463768115,
+   "caught_per_farmer_season": 0.48792270531400966,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.1": {
+   "positives": 837,
+   "caught": 399,
+   "calls": 1509,
+   "false_calls": 1110,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 47.67025089605735,
+   "false_per_farmer_season": 1.3405797101449275,
+   "caught_per_farmer_season": 0.48188405797101447,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.12": {
+   "positives": 837,
+   "caught": 398,
+   "calls": 1461,
+   "false_calls": 1063,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 47.55077658303465,
+   "false_per_farmer_season": 1.2838164251207729,
+   "caught_per_farmer_season": 0.4806763285024155,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.14": {
+   "positives": 837,
+   "caught": 385,
+   "calls": 1287,
+   "false_calls": 902,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 45.997610513739545,
+   "false_per_farmer_season": 1.0893719806763285,
+   "caught_per_farmer_season": 0.46497584541062803,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.16": {
+   "positives": 837,
+   "caught": 378,
+   "calls": 1135,
+   "false_calls": 757,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 45.16129032258065,
+   "false_per_farmer_season": 0.9142512077294686,
+   "caught_per_farmer_season": 0.45652173913043476,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.18": {
+   "positives": 837,
+   "caught": 373,
+   "calls": 1090,
+   "false_calls": 717,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 44.56391875746714,
+   "false_per_farmer_season": 0.8659420289855072,
+   "caught_per_farmer_season": 0.4504830917874396,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.2": {
+   "positives": 837,
+   "caught": 358,
+   "calls": 980,
+   "false_calls": 622,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 42.77180406212664,
+   "false_per_farmer_season": 0.751207729468599,
+   "caught_per_farmer_season": 0.4323671497584541,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.22": {
+   "positives": 837,
+   "caught": 349,
+   "calls": 927,
+   "false_calls": 578,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 41.696535244922345,
+   "false_per_farmer_season": 0.6980676328502415,
+   "caught_per_farmer_season": 0.4214975845410628,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.24": {
+   "positives": 837,
+   "caught": 333,
+   "calls": 865,
+   "false_calls": 532,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 39.784946236559136,
+   "false_per_farmer_season": 0.642512077294686,
+   "caught_per_farmer_season": 0.40217391304347827,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.26": {
+   "positives": 837,
+   "caught": 318,
+   "calls": 776,
+   "false_calls": 458,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 37.992831541218635,
+   "false_per_farmer_season": 0.5531400966183575,
+   "caught_per_farmer_season": 0.38405797101449274,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.28": {
+   "positives": 837,
+   "caught": 291,
+   "calls": 647,
+   "false_calls": 356,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 34.76702508960574,
+   "false_per_farmer_season": 0.42995169082125606,
+   "caught_per_farmer_season": 0.35144927536231885,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.3": {
+   "positives": 837,
+   "caught": 176,
+   "calls": 477,
+   "false_calls": 301,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 21.02747909199522,
+   "false_per_farmer_season": 0.3635265700483092,
+   "caught_per_farmer_season": 0.21256038647342995,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.32": {
+   "positives": 837,
+   "caught": 176,
+   "calls": 472,
+   "false_calls": 296,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 21.02747909199522,
+   "false_per_farmer_season": 0.357487922705314,
+   "caught_per_farmer_season": 0.21256038647342995,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.34": {
+   "positives": 837,
+   "caught": 139,
+   "calls": 399,
+   "false_calls": 260,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 16.606929510155318,
+   "false_per_farmer_season": 0.3140096618357488,
+   "caught_per_farmer_season": 0.1678743961352657,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.36": {
+   "positives": 837,
+   "caught": 136,
+   "calls": 395,
+   "false_calls": 259,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 16.248506571087216,
+   "false_per_farmer_season": 0.31280193236714976,
+   "caught_per_farmer_season": 0.1642512077294686,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.38": {
+   "positives": 837,
+   "caught": 104,
+   "calls": 302,
+   "false_calls": 198,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 12.425328554360812,
+   "false_per_farmer_season": 0.2391304347826087,
+   "caught_per_farmer_season": 0.12560386473429952,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.4": {
+   "positives": 837,
+   "caught": 89,
+   "calls": 250,
+   "false_calls": 161,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 10.63321385902031,
+   "false_per_farmer_season": 0.19444444444444445,
+   "caught_per_farmer_season": 0.10748792270531402,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.42": {
+   "positives": 837,
+   "caught": 54,
+   "calls": 172,
+   "false_calls": 118,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 6.451612903225806,
+   "false_per_farmer_season": 0.14251207729468598,
+   "caught_per_farmer_season": 0.06521739130434782,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.44": {
+   "positives": 837,
+   "caught": 48,
+   "calls": 154,
+   "false_calls": 106,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 5.734767025089606,
+   "false_per_farmer_season": 0.1280193236714976,
+   "caught_per_farmer_season": 0.057971014492753624,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.46": {
+   "positives": 837,
+   "caught": 40,
+   "calls": 141,
+   "false_calls": 101,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 4.778972520908005,
+   "false_per_farmer_season": 0.12198067632850242,
+   "caught_per_farmer_season": 0.04830917874396135,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.48": {
+   "positives": 837,
+   "caught": 26,
+   "calls": 120,
+   "false_calls": 94,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 3.106332138590203,
+   "false_per_farmer_season": 0.11352657004830918,
+   "caught_per_farmer_season": 0.03140096618357488,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.5": {
+   "positives": 837,
+   "caught": 26,
+   "calls": 120,
+   "false_calls": 94,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 3.106332138590203,
+   "false_per_farmer_season": 0.11352657004830918,
+   "caught_per_farmer_season": 0.03140096618357488,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.52": {
+   "positives": 837,
+   "caught": 25,
+   "calls": 117,
+   "false_calls": 92,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 2.986857825567503,
+   "false_per_farmer_season": 0.1111111111111111,
+   "caught_per_farmer_season": 0.030193236714975844,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.54": {
+   "positives": 837,
+   "caught": 25,
+   "calls": 116,
+   "false_calls": 91,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 2.986857825567503,
+   "false_per_farmer_season": 0.10990338164251208,
+   "caught_per_farmer_season": 0.030193236714975844,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.56": {
+   "positives": 837,
+   "caught": 24,
+   "calls": 115,
+   "false_calls": 91,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 2.867383512544803,
+   "false_per_farmer_season": 0.10990338164251208,
+   "caught_per_farmer_season": 0.028985507246376812,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.58": {
+   "positives": 837,
+   "caught": 24,
+   "calls": 115,
+   "false_calls": 91,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 2.867383512544803,
+   "false_per_farmer_season": 0.10990338164251208,
+   "caught_per_farmer_season": 0.028985507246376812,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.6": {
+   "positives": 837,
+   "caught": 24,
+   "calls": 114,
+   "false_calls": 90,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 2.867383512544803,
+   "false_per_farmer_season": 0.10869565217391304,
+   "caught_per_farmer_season": 0.028985507246376812,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.62": {
+   "positives": 837,
+   "caught": 23,
+   "calls": 112,
+   "false_calls": 89,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 2.7479091995221028,
+   "false_per_farmer_season": 0.10748792270531402,
+   "caught_per_farmer_season": 0.027777777777777776,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.64": {
+   "positives": 837,
+   "caught": 19,
+   "calls": 89,
+   "false_calls": 70,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 2.270011947431302,
+   "false_per_farmer_season": 0.08454106280193237,
+   "caught_per_farmer_season": 0.022946859903381644,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.66": {
+   "positives": 837,
+   "caught": 13,
+   "calls": 29,
+   "false_calls": 16,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.5531660692951015,
+   "false_per_farmer_season": 0.01932367149758454,
+   "caught_per_farmer_season": 0.01570048309178744,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.68": {
+   "positives": 837,
+   "caught": 13,
+   "calls": 29,
+   "false_calls": 16,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.5531660692951015,
+   "false_per_farmer_season": 0.01932367149758454,
+   "caught_per_farmer_season": 0.01570048309178744,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.7": {
+   "positives": 837,
+   "caught": 13,
+   "calls": 29,
+   "false_calls": 16,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.5531660692951015,
+   "false_per_farmer_season": 0.01932367149758454,
+   "caught_per_farmer_season": 0.01570048309178744,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.72": {
+   "positives": 837,
+   "caught": 13,
+   "calls": 29,
+   "false_calls": 16,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.5531660692951015,
+   "false_per_farmer_season": 0.01932367149758454,
+   "caught_per_farmer_season": 0.01570048309178744,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.74": {
+   "positives": 837,
+   "caught": 13,
+   "calls": 29,
+   "false_calls": 16,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.5531660692951015,
+   "false_per_farmer_season": 0.01932367149758454,
+   "caught_per_farmer_season": 0.01570048309178744,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.76": {
+   "positives": 837,
+   "caught": 13,
+   "calls": 29,
+   "false_calls": 16,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.5531660692951015,
+   "false_per_farmer_season": 0.01932367149758454,
+   "caught_per_farmer_season": 0.01570048309178744,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.78": {
+   "positives": 837,
+   "caught": 13,
+   "calls": 29,
+   "false_calls": 16,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.5531660692951015,
+   "false_per_farmer_season": 0.01932367149758454,
+   "caught_per_farmer_season": 0.01570048309178744,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.8": {
+   "positives": 837,
+   "caught": 13,
+   "calls": 29,
+   "false_calls": 16,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.5531660692951015,
+   "false_per_farmer_season": 0.01932367149758454,
+   "caught_per_farmer_season": 0.01570048309178744,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.82": {
+   "positives": 837,
+   "caught": 10,
+   "calls": 21,
+   "false_calls": 11,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.1947431302270013,
+   "false_per_farmer_season": 0.013285024154589372,
+   "caught_per_farmer_season": 0.012077294685990338,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.84": {
+   "positives": 837,
+   "caught": 11,
+   "calls": 21,
+   "false_calls": 10,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.3142174432497014,
+   "false_per_farmer_season": 0.012077294685990338,
+   "caught_per_farmer_season": 0.013285024154589372,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.86": {
+   "positives": 837,
+   "caught": 11,
+   "calls": 21,
+   "false_calls": 10,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.3142174432497014,
+   "false_per_farmer_season": 0.012077294685990338,
+   "caught_per_farmer_season": 0.013285024154589372,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.88": {
+   "positives": 837,
+   "caught": 11,
+   "calls": 21,
+   "false_calls": 10,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.3142174432497014,
+   "false_per_farmer_season": 0.012077294685990338,
+   "caught_per_farmer_season": 0.013285024154589372,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.9": {
+   "positives": 837,
+   "caught": 10,
+   "calls": 20,
+   "false_calls": 10,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.1947431302270013,
+   "false_per_farmer_season": 0.012077294685990338,
+   "caught_per_farmer_season": 0.012077294685990338,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.92": {
+   "positives": 837,
+   "caught": 10,
+   "calls": 20,
+   "false_calls": 10,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 1.1947431302270013,
+   "false_per_farmer_season": 0.012077294685990338,
+   "caught_per_farmer_season": 0.012077294685990338,
+   "positives_per_farmer_season": 1.0108695652173914
+  },
+  "0.94": {
+   "positives": 837,
+   "caught": 0,
+   "calls": 0,
+   "false_calls": 0,
+   "n_nights": 63756,
+   "n_points": 92,
+   "caught_pct": 0.0,
+   "false_per_farmer_season": 0.0,
+   "caught_per_farmer_season": 0.0,
+   "positives_per_farmer_season": 1.0108695652173914
+  }
+ },
+ "reliability": [
+  {
+   "mean_p": 0.0014011716097206415,
+   "observed": 0.001419628502035371,
+   "n": 58466
+  },
+  {
+   "mean_p": 0.02990334526324832,
+   "observed": 0.02692778457772338,
+   "n": 1634
+  },
+  {
+   "mean_p": 0.0688836068684924,
+   "observed": 0.06929248723559446,
+   "n": 1371
+  },
+  {
+   "mean_p": 0.14700289812458842,
+   "observed": 0.14959723820483314,
+   "n": 869
+  },
+  {
+   "mean_p": 0.2583683460960932,
+   "observed": 0.36475409836065575,
+   "n": 732
+  },
+  {
+   "mean_p": 0.3819975682741836,
+   "observed": 0.37579617834394907,
+   "n": 471
+  },
+  {
+   "mean_p": 0.6343066752365164,
+   "observed": 0.15294117647058825,
+   "n": 170
+  },
+  {
+   "mean_p": 0.888208184247607,
+   "observed": 0.3488372093023256,
+   "n": 43
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+[project]
+name = "paala"
+version = "0.1.0"
+description = "Frost-risk night backtest for Paala"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "requests",
+    "matplotlib",
+    "pyarrow",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = false
