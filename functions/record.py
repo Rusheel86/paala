@@ -9,8 +9,13 @@ def build_dashboard(night, now=None):
     pins = pc.load_pins()
     farmers, calls = pc.scan_all("farmers"), pc.scan_all("calls")
     feedback, risk = pc.scan_all("feedback"), pc.scan_all("risk")
-    first = pc.night_offset(night, -(pc.HISTORY_NIGHTS - 1))
-    in_win = lambda n: first <= n <= night  # noqa: E731
+    # window = the last HISTORY_NIGHTS nights that have any data (up to `night`); replayed nights are real past dates
+    data_nights = sorted({r["night"] for r in risk} | {c["sk"].split("#")[0] for c in calls}
+                         | {f["sk"].split("#")[0] for f in feedback} | {night})
+    win = set(n for n in data_nights if n <= night)
+    win = set(sorted(win)[-pc.HISTORY_NIGHTS:])
+    in_win = lambda n: n in win  # noqa: E731
+    replay_nights = sorted({r["night"] for r in risk if r.get("source") == "replay" and r["night"] in win})
     fb = [dict(f, night=f["sk"].split("#")[0]) for f in feedback if in_win(f["sk"].split("#")[0])]
     alerts = [c for c in calls if c["sk"] == f"{night}#alert" and c.get("status") != "failed"]
     failed = [c for c in calls if c["sk"] == f"{night}#alert" and c.get("status") == "failed"]
@@ -30,13 +35,12 @@ def build_dashboard(night, now=None):
                              answers_yes=yes(mine), answers_no=len(mine) - yes(mine)))
 
     history = []
-    for i in range(pc.HISTORY_NIGHTS):
-        n = pc.night_offset(first, i)
+    for n in sorted(win):
         rs = [r["p_final"] for r in risk if r["night"] == n]
         fs = [f for f in fb if f["night"] == n]
         c = sum(1 for x in calls if x["sk"] == f"{n}#alert" and x.get("status") != "failed")
         if rs or fs or c:
-            history.append(dict(night=n, p_final_mean=round(sum(rs) / len(rs), 4) if rs else 0.0, called=c,
+            history.append(dict(night=n, source="replay" if n in replay_nights else "live", p_final_mean=round(sum(rs) / len(rs), 4) if rs else 0.0, called=c,
                                 answered=len(fs), yes=yes(fs), no=len(fs) - yes(fs)))
 
     reliability = []
@@ -54,6 +58,8 @@ def build_dashboard(night, now=None):
                            simulated=bool(f.get("simulated"))) for f in recent]
     version = next(iter(r_tonight.values()), {}).get("model_version") or pc.load_model()["version"]
     dash = dict(generated_at=now.isoformat(timespec="seconds"), night=night, district="Sri Ganganagar",
+                mode="replay" if night in replay_nights else "live",
+                replay_of=({"from": replay_nights[0], "to": replay_nights[-1]} if replay_nights else None),
                 simulated=any(f.get("simulated") for f in farmers) or any(f.get("simulated") for f in fb),
                 model_version=version,
                 totals=dict(farmers=len(farmers), called_tonight=len(alerts), feedback_asked=len(asked),

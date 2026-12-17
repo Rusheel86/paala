@@ -18,6 +18,7 @@ def handler(event, context=None):
         shift = pc.pin_shift(cal, pin)
         tbl.put_item(Item=pc.dec(dict(pincode=pin, night=night, p_model=p_model,
                                       p_final=pc.apply_shift(p_model, shift), shift=shift, features=feats,
-                                      model_version=model["version"])))
+                                      model_version=model["version"],
+                                      source="replay" if fc.get("source") == "replay" else "live")))
         scored += 1
     return {"night": night, "scored": scored, "skipped": skipped}

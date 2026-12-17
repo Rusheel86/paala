@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Paala architecture</title>
+  <desc>Farmer phone and Amazon Connect with Polly; EventBridge Scheduler starts Step Functions which call Lambda; Lambda uses DynamoDB, S3 and Open-Meteo; SageMaker writes model.json to S3; API Gateway and Amplify serve the dashboard; CloudWatch alarms on failures; a browser phone simulator (dashed) replaces Connect in the demo.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#4a5360"/>
+    </marker>
+    <style>
+      .box{fill:#f3f4f6;stroke:#4a5360;stroke-width:1.5}
+      .ext{fill:#ffffff;stroke:#8a929e;stroke-width:1.5}
+      .sim{fill:#ffffff;stroke:#4a5360;stroke-width:1.5;stroke-dasharray:6 4}
+      .chip{fill:#ffffff;stroke:#6b7480;stroke-width:1}
+      .t{font-size:15px;font-weight:600;fill:#1f2630}
+      .w{font-size:12.5px;fill:#4a5360}
+      .c{font-size:12.5px;fill:#1f2630}
+      .l{font-size:11.5px;fill:#4a5360}
+      .e{stroke:#4a5360;stroke-width:1.5;fill:none}
+      .d{stroke:#4a5360;stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+
+  <!-- Farmer side -->
+  <rect class="ext" x="20" y="40" width="210" height="80" rx="6"/>
+  <text class="t" x="125" y="72" text-anchor="middle">Farmer, feature phone</text>
+  <text class="w" x="125" y="94" text-anchor="middle">Voice call and keypad only</text>
+  <text class="w" x="125" y="110" text-anchor="middle">No app, no internet</text>
+
+  <rect class="box" x="20" y="190" width="210" height="90" rx="6"/>
+  <text class="t" x="125" y="222" text-anchor="middle">Amazon Connect</text>
+  <text class="w" x="125" y="246" text-anchor="middle">Places and takes the calls</text>
+  <text class="l" x="125" y="266" text-anchor="middle">sign-up, 6 PM alert, 8 AM question</text>
+
+  <rect class="box" x="20" y="340" width="210" height="80" rx="6"/>
+  <text class="t" x="125" y="372" text-anchor="middle">Amazon Polly</text>
+  <text class="w" x="125" y="396" text-anchor="middle">Reads fixed Hindi prompts aloud</text>
+
+  <line class="e" x1="125" y1="120" x2="125" y2="190" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="l" x="135" y="160">phone call</text>
+  <line class="e" x1="125" y1="340" x2="125" y2="280" marker-end="url(#a)"/>
+  <text class="l" x="135" y="318">audio</text>
+
+  <!-- Scheduler -->
+  <rect class="box" x="300" y="30" width="500" height="56" rx="6"/>
+  <text class="t" x="320" y="55">EventBridge Scheduler</text>
+  <text class="w" x="320" y="75">Fires at 17:30 and 08:00 IST</text>
+  <line class="e" x1="550" y1="86" x2="550" y2="116" marker-end="url(#a)"/>
+
+  <!-- Step Functions -->
+  <rect class="box" x="300" y="116" width="500" height="150" rx="6"/>
+  <text class="t" x="320" y="141">AWS Step Functions</text>
+  <text class="w" x="520" y="141">Runs the steps in order, retries calls</text>
+  <rect class="chip" x="320" y="156" width="130" height="30" rx="4"/><text class="c" x="385" y="176" text-anchor="middle">Recalibrate</text>
+  <rect class="chip" x="480" y="156" width="130" height="30" rx="4"/><text class="c" x="545" y="176" text-anchor="middle">Fetch</text>
+  <rect class="chip" x="640" y="156" width="130" height="30" rx="4"/><text class="c" x="705" y="176" text-anchor="middle">Score</text>
+  <rect class="chip" x="320" y="206" width="130" height="30" rx="4"/><text class="c" x="385" y="226" text-anchor="middle">Select</text>
+  <rect class="chip" x="480" y="206" width="130" height="30" rx="4"/><text class="c" x="545" y="226" text-anchor="middle">Map: Call each</text>
+  <rect class="chip" x="640" y="206" width="130" height="30" rx="4"/><text class="c" x="705" y="226" text-anchor="middle">Record</text>
+  <line class="e" x1="450" y1="171" x2="480" y2="171" marker-end="url(#a)"/>
+  <line class="e" x1="610" y1="171" x2="640" y2="171" marker-end="url(#a)"/>
+  <path class="e" d="M705 186 V196 H385 V206" marker-end="url(#a)"/>
+  <line class="e" x1="450" y1="221" x2="480" y2="221" marker-end="url(#a)"/>
+  <line class="e" x1="610" y1="221" x2="640" y2="221" marker-end="url(#a)"/>
+  <text class="l" x="320" y="256">Morning machine: Morning, Map: Call each (feedback question), Record</text>
+  <line class="e" x1="550" y1="266" x2="550" y2="296" marker-end="url(#a)"/>
+
+  <!-- Lambda -->
+  <rect class="box" x="300" y="296" width="500" height="80" rx="6"/>
+  <text class="t" x="320" y="324">AWS Lambda</text>
+  <text class="w" x="320" y="346">One small Python function per step</text>
+  <text class="l" x="320" y="364">recalibrate, fetch, score, select, call, record, morning, answer, api</text>
+
+  <!-- Lambda <-> Connect -->
+  <path class="e" d="M300 336 H290 V235 H230" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="l" x="236" y="228">place call</text>
+  <text class="l" x="236" y="252">answers</text>
+
+  <!-- Open-Meteo -->
+  <rect class="ext" x="560" y="450" width="240" height="64" rx="6"/>
+  <text class="t" x="680" y="478" text-anchor="middle">Open-Meteo (external)</text>
+  <text class="w" x="680" y="498" text-anchor="middle">Free forecast source, per PIN</text>
+  <line class="e" x1="680" y1="450" x2="680" y2="376" marker-end="url(#a)"/>
+  <text class="l" x="690" y="418">tonight's forecast</text>
+
+  <!-- Right column -->
+  <rect class="box" x="880" y="30" width="290" height="140" rx="6"/>
+  <text class="t" x="900" y="56">Amazon DynamoDB</text>
+  <text class="w" x="900" y="76">Farmers, risk, calls, answers</text>
+  <text class="l" x="900" y="100">Farmers  (hashed ID, PIN, crop)</text>
+  <text class="l" x="900" y="118">Risk  (P(frost) per PIN per night)</text>
+  <text class="l" x="900" y="136">Calls  (one alert per farmer per night)</text>
+  <text class="l" x="900" y="154">Feedback  (1 = frost, 2 = no frost)</text>
+
+  <rect class="box" x="880" y="200" width="290" height="90" rx="6"/>
+  <text class="t" x="900" y="226">Amazon S3</text>
+  <text class="w" x="900" y="246">Forecasts, model.json, prompt audio</text>
+  <text class="l" x="900" y="266">also dashboard/latest.json, calibration.json</text>
+
+  <rect class="box" x="880" y="340" width="290" height="80" rx="6"/>
+  <text class="t" x="900" y="366">Amazon SageMaker</text>
+  <text class="w" x="900" y="386">Trains the model offline</text>
+  <text class="l" x="900" y="404">training job only, no endpoint</text>
+  <line class="e" x1="1025" y1="340" x2="1025" y2="290" marker-end="url(#a)"/>
+  <text class="l" x="1035" y="320">model.json</text>
+
+  <rect class="box" x="880" y="460" width="290" height="80" rx="6"/>
+  <text class="t" x="900" y="486">Amazon CloudWatch</text>
+  <text class="w" x="900" y="506">Alarm if a night fails</text>
+  <text class="l" x="900" y="524">metrics from Record, email via SNS</text>
+
+  <!-- bus from Lambda to right column -->
+  <path class="e" d="M800 336 H840 M840 100 V500"/>
+  <path class="e" d="M840 100 H880" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="e" d="M840 245 H880" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="e" d="M840 500 H880" marker-end="url(#a)"/>
+
+  <!-- Bottom row -->
+  <rect class="sim" x="20" y="560" width="210" height="80" rx="6"/>
+  <text class="t" x="125" y="590" text-anchor="middle">Phone simulator</text>
+  <text class="w" x="125" y="612" text-anchor="middle">Browser phone for the demo</text>
+  <text class="l" x="125" y="630" text-anchor="middle">stands in for Connect</text>
+
+  <rect class="box" x="300" y="560" width="230" height="80" rx="6"/>
+  <text class="t" x="415" y="590" text-anchor="middle">Amazon API Gateway</text>
+  <text class="w" x="415" y="612" text-anchor="middle">Serves dashboard and simulator</text>
+  <text class="l" x="415" y="630" text-anchor="middle">HTTP API</text>
+
+  <rect class="box" x="570" y="560" width="230" height="80" rx="6"/>
+  <text class="t" x="685" y="590" text-anchor="middle">AWS Amplify Hosting</text>
+  <text class="w" x="685" y="612" text-anchor="middle">Hosts the map dashboard</text>
+  <text class="l" x="685" y="630" text-anchor="middle">static site, reads the API</text>
+
+  <line class="d" x1="230" y1="600" x2="300" y2="600" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line class="e" x1="570" y1="600" x2="530" y2="600" marker-end="url(#a)"/>
+  <line class="e" x1="415" y1="560" x2="415" y2="376" marker-end="url(#a)" marker-start="url(#a)"/>
+
+  <!-- legend -->
+  <line class="e" x1="900" y1="610" x2="940" y2="610" marker-end="url(#a)"/>
+  <text class="l" x="950" y="614">production path</text>
+  <line class="d" x1="900" y1="632" x2="940" y2="632" marker-end="url(#a)"/>
+  <text class="l" x="950" y="636">demo alternative</text>
+  <rect class="ext" x="900" y="650" width="40" height="16" rx="3"/>
+  <text class="l" x="950" y="663">outside AWS</text>
+</svg>

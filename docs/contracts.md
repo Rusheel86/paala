@@ -111,3 +111,10 @@ neural (`Kajal`, `LanguageCode=hi-IN`); audio cached in S3 `prompts/<id>.mp3`.
 - Step Functions: `select_calls` and `morning` items go straight to `call.handler` (`message_id` `alert` / `feedback`,
   plus `night`, `simulated`). `record.handler` accepts either `{night}` or the Map's result array (night then =
   the night in progress: now minus 12 h, IST).
+
+## Replay fields (dashboard)
+
+`mode`: `"live"` (the dashboard night is a live forecast) or `"replay"`. `replay_of`: `{"from","to"}` dates of
+real past nights replayed by `demo-seed` that are inside the history window, else `null`. Each `history` entry has
+`source`: `"replay"` (real past forecast + real ERA5 label, simulated farmers/answers) or `"live"`. History is the
+last 14 nights that have any data, not 14 calendar days.

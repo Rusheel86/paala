@@ -80,32 +80,27 @@ npx cdk deploy -c alert_email=you@example.com -c connect=on -c call_mode=connect
 This adds the IAM statement and env vars only. Check Indian outbound calling rules and number availability for your
 account first (outbound to India from a US-claimed number may need support/trust verification).
 
-## Cost while deployed (estimates)
+## Cost while deployed
 
-Nothing is always-on and everything is pay-per-use, so an idle stack costs close to zero. Estimates for a pilot of a
-few hundred farmers, one nightly and one morning run:
+Full derivation, rates, sources and dates: `docs/costs.md` (rates fetched 2026-12-17, region ap-south-1). Summary:
 
-| Item | Basis | Rough per day |
-|---|---|---|
-| Lambda, DynamoDB on-demand, S3, API Gateway HTTP, Step Functions Standard, Scheduler | tens of thousands of requests or state transitions at most; fractions of a cent per 1,000 | < $0.05 |
-| CloudWatch dashboard | first 3 dashboards free, then $3/month each | $0 (one dashboard) |
-| CloudWatch custom metrics + 1 alarm | about $0.30 per custom metric per month beyond free tier, $0.10 per alarm per month | ~$0.05 |
-| Amplify Hosting (manual deploy) | storage and data transfer have small free tier | < $0.05 |
-| Budgets | first 2 budgets free | $0 |
-| SNS email | first 1,000 email notifications free | $0 |
-| Amazon Connect calls (Saturday only) | per-minute voice usage plus telephony per minute, roughly $0.018 + telephony charge per minute; ~40 calls x 1 min | ~$1 to $5 (largest item; check telephony rate to India) |
-| SageMaker training job (if run) | billed per instance second, e.g. ml.m5.large about $0.12/hour | < $0.50 per run |
+- Idle stack: nothing is always-on. Without any free tier the fixed items are one CloudWatch alarm ($0.10 per month)
+  and four custom metrics ($0.30 per metric-month each), about $0.04 per day; $0 inside the CloudWatch free tier.
+  Amplify Basic is $0 per month; Budgets monitoring is free; the first three CloudWatch dashboards are free.
+- Simulator mode, a few hundred farmers: Step Functions, Lambda and DynamoDB add up to well under $0.01 per day at
+  Mumbai prices (Step Functions $0.0000285 per transition, Lambda Arm $0.0000133334 per GB-second, DynamoDB $0.71 per
+  million writes). This is an estimate from the unit rates, not a measured bill.
+- Amazon Connect (Saturday): voice service $0.038 per minute (billed per second, 10-second minimum), plus telephony.
+  Outbound telephony is billed per second with a 60-second minimum per call, so every short call bills one minute. The
+  **India outbound telephony rate and India number fee were not found** on AWS's pages; check them in the console or
+  the AWS pricing calculator before placing calls. Earlier text in this file gave "about $0.018 plus telephony"; that
+  was an unverified figure from memory and has been removed ($0.018 is the Customer Basic voice rate).
+- SageMaker training, ml.m5.large in Mumbai: $0.121 per hour.
+- The budget in the stack sends alerts at $10, $25 and $50 actual monthly spend (alerts only, it does not stop anything).
 
-Total estimate: about $0.20 per day in simulator mode; a few dollars on a day with real Connect calls. These are
-estimates from public pricing and the pricing may have changed; confirm on the pages below before relying on them:
-- Lambda: https://aws.amazon.com/lambda/pricing/
-- DynamoDB: https://aws.amazon.com/dynamodb/pricing/on-demand/
-- Step Functions: https://aws.amazon.com/step-functions/pricing/
-- API Gateway: https://aws.amazon.com/api-gateway/pricing/
-- CloudWatch: https://aws.amazon.com/cloudwatch/pricing/
-- Amplify: https://aws.amazon.com/amplify/pricing/
-- Budgets: https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/
-- Connect: https://aws.amazon.com/connect/pricing/
-- SageMaker: https://aws.amazon.com/sagemaker/pricing/
-
-The budget sends alerts at $10, $25 and $50 actual monthly spend (alerts only, it does not stop anything).
+Pricing pages:
+- https://aws.amazon.com/connect/pricing/ and https://aws.amazon.com/products/connect/customer/pricing/appendix/
+- https://aws.amazon.com/lambda/pricing/ , https://aws.amazon.com/step-functions/pricing/
+- https://aws.amazon.com/dynamodb/pricing/on-demand/ , https://aws.amazon.com/api-gateway/pricing/
+- https://aws.amazon.com/cloudwatch/pricing/ , https://aws.amazon.com/amplify/pricing/
+- https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/ , https://aws.amazon.com/sagemaker/pricing/
