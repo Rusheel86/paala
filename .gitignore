@@ -13,3 +13,4 @@ data/cache/
 !data/fixtures/*.parquet
 ml/artifacts/
 .localstack/
+.claude/
