@@ -8,8 +8,8 @@ export default function Stations({ data, shown, hover, setHover, onReplay }: Pro
   const pins = data.pins
   const moved = pins.filter((p) => Math.abs(p.shift) >= 0.1)
   const rows = useMemo(() => [...pins].sort((a, b) => Math.abs(b.shift) - Math.abs(a.shift)).slice(0, 8), [pins])
-  const max = Math.max(0.5, ...rows.flatMap((r) => [r.p_model, r.p_final]))
-  const axisMax = Math.ceil(max * 10) / 10
+  const max = Math.max(0, ...rows.flatMap((r) => [r.p_model, r.p_final]))
+  const axisMax = max < 0.1 ? Math.max(0.01, Math.ceil(max * 200) / 200) : Math.max(0.5, Math.ceil(max * 10) / 10) // zoom in on quiet nights
   const x = (p: number) => `${(p / axisMax) * 100}%`
   const up = moved.filter((p) => p.shift > 0).length
   return (
@@ -35,14 +35,14 @@ export default function Stations({ data, shown, hover, setHover, onReplay }: Pro
           </li>
         ))}
       </ul>
-      <p className="key"><i className="dot before" /> forecast model <i className="dot after" /> after farmer answers. Shift in log-odds; +0.69 doubles the odds of frost.</p>
+      <p className="key"><span>Scale 0 to {pct(axisMax, axisMax < 0.1 ? 1 : 0)}.</span> <i className="dot before" /> forecast model <i className="dot after" /> after farmer answers. Shift in log-odds; +0.69 doubles the odds of frost.</p>
 
       <h3>Morning answers, as they arrive
         <button className="link" onClick={onReplay}>Replay</button>
       </h3>
       <ol className="feed" aria-live="polite" aria-label="Recent morning answers">
-        {[...shown].reverse().map((a) => (
-          <li key={`${a.time}${a.pincode}${a.answer}`} className={`${a.answer} ${hover === a.pincode ? 'on' : ''}`} onMouseEnter={() => setHover(a.pincode)} onMouseLeave={() => setHover(null)}>
+        {[...shown].reverse().map((a, i) => (
+          <li key={`${shown.length - i}${a.time}${a.pincode}`} className={`${a.answer} ${hover === a.pincode ? 'on' : ''}`} onMouseEnter={() => setHover(a.pincode)} onMouseLeave={() => setHover(null)}>
             <time>{a.time}</time>
             <span className="pin">{a.pincode}</span>
             <b>{a.answer === 'yes' ? 'Saw frost' : 'No frost'}</b>

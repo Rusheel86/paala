@@ -8,7 +8,15 @@ import History from './History'
 import About from './About'
 
 const akey = (a: RecentAnswer) => `${a.time}|${a.pincode}|${a.answer}`
+/** Keys with an occurrence suffix so identical answers in one snapshot stay distinct. */
+const withKeys = (list: RecentAnswer[]) => { const c = new Map<string, number>(); return list.map((a) => { const k = akey(a), n = (c.get(k) ?? 0) + 1; c.set(k, n); return { a, k: `${k}#${n}` } }) }
 const byTime = (a: RecentAnswer, b: RecentAnswer) => a.time.localeCompare(b.time)
+
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+function fmtRange(a: string, b: string) {
+  const [, am, ad] = a.split('-').map(Number), [, bm, bd] = b.split('-').map(Number), y = b.slice(0, 4)
+  return am === bm ? `${ad}\u2013${bd} ${MON[bm - 1]} ${y}` : `${ad} ${MON[am - 1]} \u2013 ${bd} ${MON[bm - 1]} ${y}`
+}
 
 function fmtTime(iso: string) {
   const d = new Date(iso)
@@ -30,7 +38,6 @@ export default function Dashboard() {
 
   const reveal = useCallback((items: RecentAnswer[], gap: number) => {
     items.forEach((a, i) => timers.current.push(window.setTimeout(() => {
-      seen.current.add(akey(a))
       setShown((s) => [...s, a])
       pulse(a.pincode)
     }, i * gap)))
@@ -40,21 +47,25 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!data) return
-    if (seen.current.size === 0) { reveal(answers, 650); return } // first load: answers arrive one by one
-    const fresh = answers.filter((a) => !seen.current.has(akey(a)))
-    if (fresh.length) reveal(fresh, 400)
+    const keyed = withKeys(answers)
+    const first = seen.current.size === 0
+    const fresh = keyed.filter((x) => !seen.current.has(x.k))
+    keyed.forEach((x) => seen.current.add(x.k))
+    if (fresh.length) reveal(fresh.map((x) => x.a), first ? 650 : 400) // first load: answers arrive one by one
   }, [data, answers, reveal])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const replay = () => {
     timers.current.forEach(clearTimeout); timers.current = []
-    seen.current = new Set(); setShown([]); reveal(answers, 650)
+    setShown([]); reveal(answers, 650)
   }
 
   if (!data) {
     return <main className="boot">{error ? <p>Could not load the dashboard ({error}). Retrying every 15 seconds.</p> : <p>Loading tonight's picture</p>}</main>
   }
   const t = data.totals
+  const quiet = t.called_tonight === 0
+  const maxP = Math.max(0, ...data.pins.map((p) => p.p_final))
   const kpis: [string, string, number, string?][] = [
     ['पंजीकृत किसान', 'Farmers registered', t.farmers],
     ['आज रात फ़ोन', 'Called tonight', t.called_tonight],
@@ -85,11 +96,13 @@ export default function Dashboard() {
         </div>
       </header>
 
+      {data.replay_of && <p className="replay-banner">History: replay of real forecasts, {fmtRange(data.replay_of.from, data.replay_of.to)}; farmers and answers simulated.</p>}
+
       <section className="kpis" aria-label="Key numbers">
         {kpis.map(([hi, en, v, tone]) => (
           <div key={en} className={`kpi ${tone ?? ''}`}>
             <b>{v.toLocaleString('en-IN')}</b>
-            <span lang="hi">{hi}</span><small>{en}</small>
+            <span lang="hi">{hi}</span><small>{en === 'Called tonight' && quiet ? 'Called tonight (none needed)' : en}</small>
           </div>
         ))}
       </section>
@@ -97,6 +110,12 @@ export default function Dashboard() {
       <main className="grid">
         <section className="panel map-panel" aria-labelledby="h-map">
           <h2 id="h-map"><span lang="hi">पाला</span> / Frost risk tonight</h2>
+          {quiet && (
+            <div className="quiet" role="status">
+              <b>No frost likely tonight, no calls.</b> <span lang="hi">आज रात पाला नहीं, कोई फ़ोन नहीं।</span>
+              <span>That is the point: Paala only calls when it matters. Highest P(frost) in any PIN tonight is {(maxP * 100).toFixed(1)}%, below the 20% call level.</span>
+            </div>
+          )}
           <MapPanel pins={data.pins} hover={hover} setHover={setHover} flash={flash} />
         </section>
 
