@@ -46,10 +46,9 @@ dashboard open at `/`, simulator at `/phone` in a second tab, simulator phone nu
   switch shows the difference. With farmer answers, and forecast model only. This is a real cold night from January 2026, replayed with simulated
   farmers, so the switch shows the mechanism, not a result. On the right, each line is one PIN: hollow dot before the answers, filled dot
   after. Farmers are the weather stations."
-- **Click path:** in the history strip, click the replayed night of 11 January 2026 so the map shows that night (the web
-  task is adding this; TODO(verify) the control and label once it lands) -> point at the map (colours by P(frost)) -> click
+- **Click path:** in the history strip, click the replayed night of 11 January 2026 so the map shows that night (the banner reads "Viewing 11 Jan 2026 (replay)"; "Back to tonight" returns) -> point at the map (colours by P(frost)) -> click
   "Forecast model only" -> pause 3 s -> click "With farmer answers" -> pause -> hover the "What the answers changed" panel ->
-  scroll slowly past the "Morning answers, as they arrive" list.
+  click "Back to tonight" -> scroll slowly past the "Morning answers, as they arrive" list.
 
 ## 2:00 to 2:35  Architecture
 

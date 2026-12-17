@@ -6,6 +6,7 @@ import Stations from './Stations'
 import Reliability from './Reliability'
 import History from './History'
 import About from './About'
+import { selectNight } from './nightView'
 
 const akey = (a: RecentAnswer) => `${a.time}|${a.pincode}|${a.answer}`
 /** Keys with an occurrence suffix so identical answers in one snapshot stay distinct. */
@@ -18,6 +19,11 @@ function fmtRange(a: string, b: string) {
   return am === bm ? `${ad}\u2013${bd} ${MON[bm - 1]} ${y}` : `${ad} ${MON[am - 1]} \u2013 ${bd} ${MON[bm - 1]} ${y}`
 }
 
+function fmtDay(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${d} ${MON[m - 1]} ${y}`
+}
+
 function fmtTime(iso: string) {
   const d = new Date(iso)
   return isNaN(+d) ? iso : d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }) + ' IST'
@@ -25,6 +31,7 @@ function fmtTime(iso: string) {
 
 export default function Dashboard() {
   const { data, error, fetchedAt, source } = useDashboard()
+  const [sel, setSel] = useState<string | null>(null)
   const [hover, setHover] = useState<string | null>(null)
   const [shown, setShown] = useState<RecentAnswer[]>([])
   const [flash, setFlash] = useState<Record<string, number>>({})
@@ -63,13 +70,15 @@ export default function Dashboard() {
   if (!data) {
     return <main className="boot">{error ? <p>Could not load the dashboard ({error}). Retrying every 15 seconds.</p> : <p>Loading tonight's picture</p>}</main>
   }
-  const t = data.totals
-  const quiet = t.called_tonight === 0
-  const maxP = Math.max(0, ...data.pins.map((p) => p.p_final))
-  const kpis: [string, string, number, string?][] = [
+  const view = selectNight(data, sel)
+  const t = view.totals
+  const quiet = view.isTonight && t.called === 0
+  const maxP = Math.max(0, ...view.pins.map((p) => p.p_final))
+  const viewLabel = `${fmtDay(view.night)}${view.source === 'replay' ? ' (replay)' : ''}`
+  const kpis: [string, string, number | null, string?][] = [
     ['पंजीकृत किसान', 'Farmers registered', t.farmers],
-    ['आज रात फ़ोन', 'Called tonight', t.called_tonight],
-    ['सुबह पूछा', 'Feedback asked', t.feedback_asked],
+    ['आज रात फ़ोन', view.isTonight ? 'Called tonight' : 'Called that night', t.called],
+    ['सुबह पूछा', 'Feedback asked', t.asked],
     ['जवाब मिले', 'Answered', t.answered],
     ['पाला दिखा', 'Saw frost (1)', t.yes, 'yes'],
     ['पाला नहीं', 'No frost (2)', t.no, 'no'],
@@ -98,10 +107,18 @@ export default function Dashboard() {
 
       {data.replay_of && <p className="replay-banner">History: replay of real forecasts, {fmtRange(data.replay_of.from, data.replay_of.to)}; farmers and answers simulated.</p>}
 
+      {!view.isTonight && (
+        <div className="viewing" role="status">
+          <b>Viewing {viewLabel}</b>
+          <span>Map, numbers and answer shifts are for that night. Farmers and answers are simulated.</span>
+          <button className="btn solid" onClick={() => setSel(null)}>Back to tonight</button>
+        </div>
+      )}
+
       <section className="kpis" aria-label="Key numbers">
         {kpis.map(([hi, en, v, tone]) => (
           <div key={en} className={`kpi ${tone ?? ''}`}>
-            <b>{v.toLocaleString('en-IN')}</b>
+            <b>{v === null ? '\u2013' : v.toLocaleString('en-IN')}</b>
             <span lang="hi">{hi}</span><small>{en === 'Called tonight' && quiet ? 'Called tonight (none needed)' : en}</small>
           </div>
         ))}
@@ -109,19 +126,19 @@ export default function Dashboard() {
 
       <main className="grid">
         <section className="panel map-panel" aria-labelledby="h-map">
-          <h2 id="h-map"><span lang="hi">पाला</span> / Frost risk tonight</h2>
+          <h2 id="h-map"><span lang="hi">पाला</span> / {view.isTonight ? 'Frost risk tonight' : `Frost risk on ${viewLabel}`}</h2>
           {quiet && (
             <div className="quiet" role="status">
               <b>No frost likely tonight, no calls.</b> <span lang="hi">आज रात पाला नहीं, कोई फ़ोन नहीं।</span>
               <span>That is the point: Paala only calls when it matters. Highest P(frost) in any PIN tonight is {(maxP * 100).toFixed(1)}%, below the 20% call level.</span>
             </div>
           )}
-          <MapPanel pins={data.pins} hover={hover} setHover={setHover} flash={flash} />
+          <MapPanel pins={view.pins} hover={hover} setHover={setHover} flash={view.isTonight ? flash : {}} />
         </section>
 
         <section className="panel stations" aria-labelledby="h-st">
           <h2 id="h-st">Farmers are the weather stations</h2>
-          <Stations data={data} shown={shown} hover={hover} setHover={setHover} onReplay={replay} />
+          <Stations pins={view.pins} answered={t.answered} live={view.isTonight} shown={shown} hover={hover} setHover={setHover} onReplay={replay} />
         </section>
 
         <section className="panel" aria-labelledby="h-rel">
@@ -130,7 +147,7 @@ export default function Dashboard() {
         </section>
         <section className="panel" aria-labelledby="h-hist">
           <h2 id="h-hist">Last nights</h2>
-          <History rows={data.history} />
+          <History rows={data.history} selected={sel} onSelect={(n) => { setSel(n); window.scrollTo({ top: 0, behavior: 'smooth' }) }} tonight={data.night} />
         </section>
         <section className="panel" aria-labelledby="h-about">
           <h2 id="h-about">About the model</h2>

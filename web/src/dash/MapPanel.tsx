@@ -48,7 +48,7 @@ export default function MapPanel({ pins, hover, setHover, flash }: { pins: Pin[]
           })}
         </MapContainer>
         <div className="legend" aria-label="Legend: probability of frost">
-          <span className="lg-title">P(frost) tonight</span>
+          <span className="lg-title">P(frost)</span>
           <div className="bar" style={{ background: grad }} />
           <div className="ticks"><span>0</span><span style={{ left: '25%' }}>20%</span><span style={{ left: '37.5%' }}>30%</span><span style={{ left: '62.5%' }}>50%</span><span style={{ left: '100%' }}>80%+</span></div>
           <span className="lg-note">Farmers are called at 20% (potato, vegetables) or 30% (mustard, chickpea).</span>
