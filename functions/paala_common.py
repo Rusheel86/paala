@@ -19,7 +19,9 @@ CROP_THRESHOLDS = {"mustard": 0.30, "potato": 0.20, "chickpea": 0.30, "vegetable
 CAP_MAX_CALLS, CAP_WINDOW = 2, 7        # call if < 2 alert calls in the previous 7 nights
 P_CLIP = 1e-3                           # same clip as ml/feedback.py
 PRIOR_SD = 1.0
-FEEDBACK_SAMPLE = 0.10                  # share of uncalled farmers asked for feedback
+RANDOM_CHECK_SAMPLE = 0.10              # share of eligible uncalled farmers asked for a random check
+BORDERLINE_P_MIN = 0.05                 # random check only if BORDERLINE_P_MIN <= P(frost last night) < crop threshold
+RANDOM_CHECK_GAP_NIGHTS = 14            # at most one random check per farmer per 14 nights
 HISTORY_NIGHTS = 14
 
 FEATURES = ["fc_tmin", "fc_dpd_at_min", "fc_cloud", "fc_cloud_low", "fc_wind", "fc_rh_evening",
@@ -280,10 +282,10 @@ def pin_shift(cal, pincode):
 
 
 # ---------------------------------------------------------------- calls
-def put_call(farmer_id_, night, kind, status, mode, simulated, message_id=None):
+def put_call(farmer_id_, night, kind, status, mode, simulated, message_id=None, reason=None):
     """Idempotent: returns True if written, False if this farmer already has a call of this kind for the night."""
     item = dict(farmer_id=farmer_id_, sk=f"{night}#{kind}", status=status, mode=mode, simulated=bool(simulated),
-                message_id=message_id or kind, night=night, created_at=now_ist().isoformat(timespec="seconds"))
+                message_id=message_id or kind, night=night, reason=reason or kind, created_at=now_ist().isoformat(timespec="seconds"))
     try:
         table("calls").put_item(Item=item, ConditionExpression="attribute_not_exists(sk)")
         return True

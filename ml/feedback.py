@@ -35,7 +35,22 @@ P_CLIP = 1e-3
 GRID = np.round(np.arange(0.005, 1.0, 0.005), 3)
 SEED0 = 20260102
 N_SEASON_DAYS = 77        # 1 Dec - 15 Feb
-SYSTEMS = ("baseline", "base", "A", "B", "C")
+BAND_LO = 0.05            # A2: random check only for near-misses, BAND_LO <= p < call threshold
+CHECK_GAP_NIGHTS = 14     # A2: at most one random check per station per 14 nights
+SYSTEMS = ("baseline", "base", "A", "A2", "B", "C")
+
+
+def limit_gap(frame, cand, gap=CHECK_GAP_NIGHTS):
+    """Keep a candidate only if the previous kept one at the same station is >= `gap` nights earlier."""
+    out = np.zeros(len(frame), bool)
+    st, nt = frame["station"].values, frame["night"].values.astype("datetime64[D]").astype(np.int64)
+    for s in pd.unique(st):
+        last = None
+        for i in np.flatnonzero(st == s):
+            if cand[i] and (last is None or nt[i] - last >= gap):
+                out[i] = True
+                last = nt[i]
+    return out
 
 
 # ---------------------------------------------------------------- shift model
@@ -185,15 +200,18 @@ def run_scenario(frame, T, seed_idx, test_mask_fn):
     rng = np.random.default_rng(SEED0 + seed_idx)
     avail_A = f["called_base"].values | (rng.random(len(f)) < SAMPLE_FRAC)
     avail_B = np.ones(len(f), bool)
+    band = ~f["called_base"].values & (f["p_raw"].values >= BAND_LO) & (f["p_raw"].values < f["thr_base"].values)
+    avail_A2 = f["called_base"].values | limit_gap(f, band & (rng.random(len(f)) < SAMPLE_FRAC))
     p = {"base": f["p"].values,
          "A": walk_forward_probs(f, avail_A, "station", winters),
+         "A2": walk_forward_probs(f, avail_A2, "station", winters),
          "B": walk_forward_probs(f, avail_B, "station", winters),
          "C": walk_forward_probs(f, avail_A, "district", winters)}
     test = test_mask_fn(f)
     recs = {}
     fire_base = (f["fc_tmin"].values <= BASE_T)
     calls = {"baseline": calls_for(f, fire_base)}
-    for k in ("base", "A", "B", "C"):
+    for k in ("base", "A", "A2", "B", "C"):
         c = np.zeros(len(f), bool)
         for w in winters:
             cur = (f["winter"] == w).values
@@ -274,7 +292,7 @@ def bootstrap(recs, n_boot=N_BOOT, seed=SEED0):
                 m[s]["false"][idx].sum(1) / len(recs))
     b = stat("base")
     res = {}
-    for s in ("A", "B", "C"):
+    for s in ("A", "A2", "B", "C"):
         x = stat(s)
         d = [x[i] - b[i] for i in range(3)]
         q = lambda v: [float(np.nanpercentile(v, 2.5)), float(np.nanpercentile(v, 97.5))]
@@ -376,6 +394,7 @@ def _ci(v, d=3):
 
 def sys_table(res):
     names = dict(baseline="Baseline (forecast min <= 3 C)", base="Paala base", A="Paala + per-station shift (A: called + 10% answers)",
+                 A2="Paala + per-station shift (A2: called + 10% of near-miss nights, 0.05 <= p < threshold, max 1 per 14 nights)",
                  B="Paala + per-station shift (B: all nights, upper bound)", C="Paala + district shift (C: called + 10% answers)")
     L = ["| System | Brier | Caught % of answered-frost nights | False-alarm calls per site per season | Calls per site per season |",
          "|---|---|---|---|---|"]
@@ -430,7 +449,7 @@ def markdown(R):
           "positive caught % difference means more answered-frost nights caught.", "",
           "| Comparison | Brier difference | Caught % difference (points) | False calls per site per season difference | Share of resamples with lower Brier |",
           "|---|---|---|---|---|"]
-    for k, lab in (("A", "A (per-station, called + 10%) - base"), ("B", "B (per-station, all nights) - base"), ("C", "C (district) - base"), ("A_minus_C", "A - C (does per-site add to a district shift?)")):
+    for k, lab in (("A", "A (per-station, called + 10%) - base"), ("A2", "A2 (per-station, called + near-miss checks) - base"), ("B", "B (per-station, all nights) - base"), ("C", "C (district) - base"), ("A_minus_C", "A - C (does per-site add to a district shift?)")):
         b = m["bootstrap"][k]
         fp = _ci(b["false_per_site_diff_ci95"], 2) if "false_per_site_diff_ci95" in b else "n/a"
         L.append(f"| {lab} | {_ci(b['brier_diff_ci95'], 4)} | {_ci(b['caught_pct_diff_ci95'], 1)} | {fp} | {b['frac_brier_better']:.2f} |")
@@ -475,7 +494,7 @@ def reading(R):
     def sig(ci):
         return "excludes zero" if ci[0] > 0 or ci[1] < 0 else "includes zero"
     out = []
-    for k, lab in (("A", "per-station shift with realistic answers (A)"), ("B", "per-station shift with all answers (B)"), ("C", "district shift (C)")):
+    for k, lab in (("A", "per-station shift with random-10% answers (A)"), ("A2", "per-station shift with the deployed policy: called + near-miss checks (A2)"), ("B", "per-station shift with all answers (B)"), ("C", "district shift (C)")):
         d = sy[k]["brier"] - sy["base"]["brier"]
         out.append(f"- {lab}: Brier {sy['base']['brier']:.4f} -> {sy[k]['brier']:.4f} ({d:+.4f}; 95% interval {_ci(b[k]['brier_diff_ci95'], 4)}, {sig(b[k]['brier_diff_ci95'])}); "
                    f"caught % {sy['base']['caught_pct']:.1f} -> {sy[k]['caught_pct']:.1f} (interval {_ci(b[k]['caught_pct_diff_ci95'], 1)}, {sig(b[k]['caught_pct_diff_ci95'])}); "

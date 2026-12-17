@@ -1,0 +1,79 @@
+{
+ "all_points": {
+  "by_crop": {
+   "mustard": {
+    "alerts": 0.5760869565217391,
+    "feedback_after_alert": 0.5760869565217391,
+    "random_checks": 0.29559178743961373,
+    "total": 1.4477657004830922,
+    "point_seasons": 828
+   },
+   "potato": {
+    "alerts": 1.183574879227053,
+    "feedback_after_alert": 1.183574879227053,
+    "random_checks": 0.23955314009661835,
+    "total": 2.6067028985507243,
+    "point_seasons": 828
+   },
+   "chickpea": {
+    "alerts": 0.5760869565217391,
+    "feedback_after_alert": 0.5760869565217391,
+    "random_checks": 0.29559178743961373,
+    "total": 1.4477657004830922,
+    "point_seasons": 828
+   },
+   "vegetables": {
+    "alerts": 1.183574879227053,
+    "feedback_after_alert": 1.183574879227053,
+    "random_checks": 0.23955314009661835,
+    "total": 2.6067028985507243,
+    "point_seasons": 828
+   }
+  },
+  "crop_mix_weighted": {
+   "alerts": 0.8494565217391304,
+   "feedback_after_alert": 0.8494565217391304,
+   "random_checks": 0.2703743961352658,
+   "total": 1.9692874396135265
+  }
+ },
+ "pilot_points": {
+  "by_crop": {
+   "mustard": {
+    "alerts": 0.75,
+    "feedback_after_alert": 0.75,
+    "random_checks": 0.3576388888888889,
+    "total": 1.8576388888888888,
+    "point_seasons": 72
+   },
+   "potato": {
+    "alerts": 1.4861111111111112,
+    "feedback_after_alert": 1.4861111111111112,
+    "random_checks": 0.2854166666666667,
+    "total": 3.257638888888889,
+    "point_seasons": 72
+   },
+   "chickpea": {
+    "alerts": 0.75,
+    "feedback_after_alert": 0.75,
+    "random_checks": 0.3576388888888889,
+    "total": 1.8576388888888888,
+    "point_seasons": 72
+   },
+   "vegetables": {
+    "alerts": 1.4861111111111112,
+    "feedback_after_alert": 1.4861111111111112,
+    "random_checks": 0.2854166666666667,
+    "total": 3.257638888888889,
+    "point_seasons": 72
+   }
+  },
+  "crop_mix_weighted": {
+   "alerts": 1.0812500000000003,
+   "feedback_after_alert": 1.0812500000000003,
+   "random_checks": 0.3251388888888889,
+   "total": 2.487638888888889
+  }
+ },
+ "_note": "calls per farmer per season (1 Dec-15 Feb); LOO probabilities, 9 winters; random checks only for near-misses 0.05 <= p < threshold, 10% sampled, max 1 per 14 nights; feedback after alert = 1 per alert"
+}

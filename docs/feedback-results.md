@@ -38,6 +38,7 @@ Answered-frost nights (positives): 208 over 43 station-winters, i.e. 4.8 per sta
 | Baseline (forecast min <= 3 C) | 0.0548 | 14.4 | 0.44 | 1.14 |
 | Paala base | 0.0522 | 13.5 | 0.30 | 0.95 |
 | Paala + per-station shift (A: called + 10% answers) | 0.0401 | 19.9 | 0.43 | 1.39 |
+| Paala + per-station shift (A2: called + 10% of near-miss nights, 0.05 <= p < threshold, max 1 per 14 nights) | 0.0448 | 17.3 | 0.42 | 1.26 |
 | Paala + per-station shift (B: all nights, upper bound) | 0.0365 | 19.7 | 0.33 | 1.28 |
 | Paala + district shift (C: called + 10% answers) | 0.0435 | 11.1 | 0.27 | 0.80 |
 
@@ -48,6 +49,7 @@ Bootstrap 95% intervals for the difference (recalibrated minus base). Negative B
 | Comparison | Brier difference | Caught % difference (points) | False calls per site per season difference | Share of resamples with lower Brier |
 |---|---|---|---|---|
 | A (per-station, called + 10%) - base | [-0.0195, -0.0057] | [0.8, 12.2] | [-0.05, 0.32] | 1.00 |
+| A2 (per-station, called + near-miss checks) - base | [-0.0115, -0.0038] | [-1.0, 9.1] | [-0.05, 0.31] | 1.00 |
 | B (per-station, all nights) - base | [-0.0280, -0.0054] | [-1.1, 14.5] | [-0.19, 0.23] | 1.00 |
 | C (district) - base | [-0.0150, -0.0027] | [-5.0, 0.1] | [-0.10, 0.02] | 1.00 |
 | A - C (does per-site add to a district shift?) | [-0.0064, -0.0005] | [3.9, 13.6] | n/a | 0.99 |
@@ -90,7 +92,8 @@ a_s fitted on all answers from winters before 2024-25 (the last test winter). Me
 
 ## Reading
 
-- per-station shift with realistic answers (A): Brier 0.0522 -> 0.0401 (-0.0121; 95% interval [-0.0195, -0.0057], excludes zero); caught % 13.5 -> 19.9 (interval [0.8, 12.2], excludes zero); false calls per site per season 0.30 -> 0.43.
+- per-station shift with random-10% answers (A): Brier 0.0522 -> 0.0401 (-0.0121; 95% interval [-0.0195, -0.0057], excludes zero); caught % 13.5 -> 19.9 (interval [0.8, 12.2], excludes zero); false calls per site per season 0.30 -> 0.43.
+- per-station shift with the deployed policy: called + near-miss checks (A2): Brier 0.0522 -> 0.0448 (-0.0074; 95% interval [-0.0115, -0.0038], excludes zero); caught % 13.5 -> 17.3 (interval [-1.0, 9.1], includes zero); false calls per site per season 0.30 -> 0.42.
 - per-station shift with all answers (B): Brier 0.0522 -> 0.0365 (-0.0157; 95% interval [-0.0280, -0.0054], excludes zero); caught % 13.5 -> 19.7 (interval [-1.1, 14.5], includes zero); false calls per site per season 0.30 -> 0.33.
 - district shift (C): Brier 0.0522 -> 0.0435 (-0.0087; 95% interval [-0.0150, -0.0027], excludes zero); caught % 13.5 -> 11.1 (interval [-5.0, 0.1], includes zero); false calls per site per season 0.30 -> 0.27.
 - Per-site (A) against a single district shift (C): Brier difference [-0.0064, -0.0005] (excludes zero), caught % difference [3.9, 13.6].

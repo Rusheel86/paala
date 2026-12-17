@@ -16,7 +16,7 @@ Shared by `functions/`, `infra/` and `web/`. Change this file first if a contrac
 | `select_calls.handler` (was `select`; that name collides with the stdlib module already imported by boto3) | Pick farmers to call: P(frost) >= crop threshold AND rolling cap (< 2 alert calls in previous 7 nights). Returns list of `{farmer_id, phone, pincode, crop, message_id}` | Step Functions |
 | `call.handler` | One farmer: conditional write to `Calls`, then `deliver_call()` | Step Functions Map (MaxConcurrency 5, retries) |
 | `record.handler` | Summarise the run, write dashboard snapshot to S3 `dashboard/latest.json`, put CloudWatch metrics | Step Functions (last step) |
-| `morning.handler` | Pick last night's called farmers + random 10% of uncalled farmers (seeded by night) for the feedback call; returns list for the Map | Step Functions (morning) |
+| `morning.handler` | Feedback call list for last night: every farmer called (alert) that night (`reason=after_alert`) PLUS a random check (`reason=random_check`) only for uncalled farmers whose PIN had a near-miss, `BORDERLINE_P_MIN` (0.05) <= P(frost) < their crop threshold: 10% sampled (seeded by night and farmer), at most one random check per farmer per 14 nights (`RANDOM_CHECK_GAP_NIGHTS`). Warm nights: no random checks. Returns the list for the Map | Step Functions (morning) |
 | `answer.handler` | Store a sign-up (PIN + crop) or a feedback answer (1/2). Invoked by Amazon Connect contact flows and by the simulator API | Connect / API Gateway |
 | `api.handler` | Read-only dashboard API `GET /dashboard`; simulator routes `POST /sim/signup`, `POST /sim/answer`, `GET /sim/inbox?phone=` | API Gateway (HTTP API) |
 
@@ -60,6 +60,12 @@ sensitive and higher-value get called at a lower probability.
 | Vegetables | 4 | 0.20 |
 | Mustard | 1 | 0.30 |
 | Chickpea | 3 | 0.30 |
+
+Call budget: the 2-alerts-in-7-nights cap applies to alert calls only. Feedback calls (after an alert) and random
+checks (near-misses only, 0.05 <= p < crop threshold, 10% sampled, max 1 per 14 nights) are logged in `Calls` as
+`<night>#feedback` with `reason` `after_alert|random_check` and do not count against the cap. Constants in
+`functions/paala_common.py`: `BORDERLINE_P_MIN`, `RANDOM_CHECK_SAMPLE`, `RANDOM_CHECK_GAP_NIGHTS`.
+Expected volume per farmer per season: `docs/call-volume.json`.
 
 From the backtest (`docs/results.md`, pooled leave-one-winter-out): p >= 0.2 caught 39.5% of frost-risk nights
 with 0.65 false calls per farmer per season; p >= 0.3 caught 19.1% with 0.35. Config lives in

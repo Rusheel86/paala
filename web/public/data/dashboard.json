@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T20:12:44+05:30",
+ "generated_at": "2026-12-17T20:26:26+05:30",
  "night": "2026-12-17",
  "district": "Sri Ganganagar",
  "mode": "live",
@@ -12,10 +12,10 @@
  "totals": {
   "farmers": 300,
   "called_tonight": 0,
-  "feedback_asked": 646,
-  "answered": 485,
-  "yes": 172,
-  "no": 313
+  "feedback_asked": 401,
+  "answered": 305,
+  "yes": 109,
+  "no": 196
  },
  "pins": [
   {
@@ -23,80 +23,80 @@
    "lat": 29.87559,
    "lon": 73.82244,
    "p_model": 0,
-   "p_final": 0.0029,
-   "shift": 1.0503,
+   "p_final": 0.0021,
+   "shift": 0.7296,
    "farmers": 12,
    "called": 0,
-   "answers_yes": 12,
-   "answers_no": 7
+   "answers_yes": 13,
+   "answers_no": 8
   },
   {
    "pincode": "335002",
    "lat": 29.85942,
    "lon": 73.89422,
    "p_model": 0,
-   "p_final": 0.0015,
-   "shift": 0.4375,
+   "p_final": 0.0017,
+   "shift": 0.5355,
    "farmers": 7,
    "called": 0,
-   "answers_yes": 7,
-   "answers_no": 8
+   "answers_yes": 6,
+   "answers_no": 3
   },
   {
    "pincode": "335021",
    "lat": 29.49607,
    "lon": 73.338,
    "p_model": 0,
-   "p_final": 0.0035,
-   "shift": 1.2609,
+   "p_final": 0.002,
+   "shift": 0.7158,
    "farmers": 8,
    "called": 0,
-   "answers_yes": 10,
-   "answers_no": 8
+   "answers_yes": 6,
+   "answers_no": 4
   },
   {
    "pincode": "335022",
    "lat": 29.84258,
    "lon": 73.77211,
    "p_model": 0,
-   "p_final": 0.0021,
-   "shift": 0.7415,
+   "p_final": 0.0006,
+   "shift": -0.5341,
    "farmers": 16,
    "called": 0,
-   "answers_yes": 16,
-   "answers_no": 15
+   "answers_yes": 5,
+   "answers_no": 11
   },
   {
    "pincode": "335023",
    "lat": 29.92408,
    "lon": 73.5846,
    "p_model": 0,
-   "p_final": 0.0015,
-   "shift": 0.4382,
+   "p_final": 0.0002,
+   "shift": -1.4243,
    "farmers": 9,
    "called": 0,
-   "answers_yes": 10,
-   "answers_no": 12
+   "answers_yes": 0,
+   "answers_no": 8
   },
   {
    "pincode": "335024",
    "lat": 29.68692,
    "lon": 73.49252,
    "p_model": 0,
-   "p_final": 0.0031,
-   "shift": 1.1451,
+   "p_final": 0.0025,
+   "shift": 0.9002,
    "farmers": 8,
    "called": 0,
-   "answers_yes": 8,
-   "answers_no": 12
+   "answers_yes": 5,
+   "answers_no": 2
   },
   {
    "pincode": "335025",
    "lat": 29.77658,
    "lon": 73.8953,
    "p_model": 0,
-   "p_final": 0.0016,
-   "shift": 0.4625,
+   "p_final": 0.0013,
+   "shift": 0.2447,
    "farmers": 4,
    "called": 0,
    "answers_yes": 4,
@@ -107,60 +107,60 @@
    "lat": 29.95517,
    "lon": 73.68662,
    "p_model": 0,
-   "p_final": 0.0007,
-   "shift": -0.3677,
+   "p_final": 0.0003,
+   "shift": -1.3652,
    "farmers": 24,
    "called": 0,
-   "answers_yes": 11,
-   "answers_no": 29
+   "answers_yes": 2,
+   "answers_no": 16
   },
   {
    "pincode": "335037",
    "lat": 29.76506,
    "lon": 74.18241,
    "p_model": 0,
-   "p_final": 0.0005,
-   "shift": -0.6058,
+   "p_final": 0.0004,
+   "shift": -0.9479,
    "farmers": 14,
    "called": 0,
-   "answers_yes": 2,
-   "answers_no": 18
+   "answers_yes": 1,
+   "answers_no": 11
   },
   {
    "pincode": "335038",
    "lat": 29.9188,
    "lon": 73.69905,
    "p_model": 0,
-   "p_final": 0.0016,
-   "shift": 0.4868,
+   "p_final": 0.0011,
+   "shift": 0.071,
    "farmers": 6,
    "called": 0,
-   "answers_yes": 6,
-   "answers_no": 7
+   "answers_yes": 5,
+   "answers_no": 5
   },
   {
    "pincode": "335039",
    "lat": 29.56155,
    "lon": 73.67266,
    "p_model": 0,
-   "p_final": 0.0002,
-   "shift": -1.4243,
+   "p_final": 0.0004,
+   "shift": -0.9968,
    "farmers": 10,
    "called": 0,
-   "answers_yes": 0,
-   "answers_no": 8
+   "answers_yes": 1,
+   "answers_no": 7
   },
   {
    "pincode": "335040",
    "lat": 29.79385,
    "lon": 73.60252,
    "p_model": 0,
-   "p_final": 0.0012,
-   "shift": 0.2128,
+   "p_final": 0.0007,
+   "shift": -0.3237,
    "farmers": 17,
    "called": 0,
-   "answers_yes": 10,
-   "answers_no": 13
+   "answers_yes": 6,
+   "answers_no": 10
   },
   {
    "pincode": "335041",
@@ -168,58 +168,58 @@
    "lon": 73.66692,
    "p_model": 0,
    "p_final": 0.0008,
-   "shift": -0.2812,
+   "shift": -0.1672,
    "farmers": 5,
    "called": 0,
-   "answers_yes": 3,
-   "answers_no": 8
+   "answers_yes": 2,
+   "answers_no": 3
   },
   {
    "pincode": "335051",
    "lat": 29.48774,
    "lon": 73.50667,
    "p_model": 0,
-   "p_final": 0.0042,
-   "shift": 1.4346,
+   "p_final": 0.0015,
+   "shift": 0.4019,
    "farmers": 11,
    "called": 0,
-   "answers_yes": 11,
-   "answers_no": 10
+   "answers_yes": 3,
+   "answers_no": 4
   },
   {
    "pincode": "335061",
    "lat": 29.58394,
    "lon": 73.74362,
    "p_model": 0,
-   "p_final": 0.0007,
-   "shift": -0.3249,
+   "p_final": 0.0002,
+   "shift": -1.6977,
    "farmers": 13,
    "called": 0,
-   "answers_yes": 6,
-   "answers_no": 15
+   "answers_yes": 0,
+   "answers_no": 12
   },
   {
    "pincode": "335062",
    "lat": 29.88884,
    "lon": 74.12362,
    "p_model": 0,
-   "p_final": 0.0008,
-   "shift": -0.2853,
+   "p_final": 0.0003,
+   "shift": -1.3089,
    "farmers": 12,
    "called": 0,
-   "answers_yes": 2,
-   "answers_no": 16
+   "answers_yes": 0,
+   "answers_no": 11
   },
   {
    "pincode": "335073",
    "lat": 29.83611,
    "lon": 73.52583,
    "p_model": 0,
-   "p_final": 0.0027,
-   "shift": 0.9786,
+   "p_final": 0.0034,
+   "shift": 1.2246,
    "farmers": 7,
    "called": 0,
-   "answers_yes": 4,
+   "answers_yes": 7,
    "answers_no": 2
   },
   {
@@ -227,131 +227,131 @@
    "lat": 29.27774,
    "lon": 73.3128,
    "p_model": 0,
-   "p_final": 0.0024,
-   "shift": 0.8703,
+   "p_final": 0.0009,
+   "shift": -0.1555,
    "farmers": 9,
    "called": 0,
-   "answers_yes": 6,
-   "answers_no": 6
+   "answers_yes": 5,
+   "answers_no": 10
   },
   {
    "pincode": "335702",
    "lat": 29.32464,
    "lon": 73.67308,
    "p_model": 0,
-   "p_final": 0.0004,
-   "shift": -0.8456,
+   "p_final": 0.0009,
+   "shift": -0.0885,
    "farmers": 4,
    "called": 0,
-   "answers_yes": 0,
-   "answers_no": 7
+   "answers_yes": 1,
+   "answers_no": 2
   },
   {
    "pincode": "335703",
    "lat": 29.18023,
    "lon": 73.35351,
    "p_model": 0,
-   "p_final": 0.0004,
-   "shift": -0.9932,
+   "p_final": 0.0012,
+   "shift": 0.1741,
    "farmers": 14,
    "called": 0,
-   "answers_yes": 1,
-   "answers_no": 17
+   "answers_yes": 7,
+   "answers_no": 10
   },
   {
    "pincode": "335704",
    "lat": 29.25932,
    "lon": 73.59095,
    "p_model": 0,
-   "p_final": 0.0004,
-   "shift": -0.8062,
+   "p_final": 0.0006,
+   "shift": -0.4378,
    "farmers": 18,
    "called": 0,
    "answers_yes": 3,
-   "answers_no": 23
+   "answers_no": 9
   },
   {
    "pincode": "335705",
    "lat": 29.3399,
    "lon": 74.02326,
    "p_model": 0,
-   "p_final": 0.0003,
-   "shift": -1.1873,
+   "p_final": 0.0007,
+   "shift": -0.2942,
    "farmers": 9,
    "called": 0,
-   "answers_yes": 0,
-   "answers_no": 10
+   "answers_yes": 1,
+   "answers_no": 3
   },
   {
    "pincode": "335707",
    "lat": 29.11691,
    "lon": 73.26092,
    "p_model": 0,
-   "p_final": 0.0048,
-   "shift": 1.5697,
+   "p_final": 0.0016,
+   "shift": 0.4863,
    "farmers": 17,
    "called": 0,
-   "answers_yes": 18,
-   "answers_no": 16
+   "answers_yes": 9,
+   "answers_no": 8
   },
   {
    "pincode": "335708",
    "lat": 28.86103,
    "lon": 72.84655,
    "p_model": 0,
-   "p_final": 0.0008,
-   "shift": -0.2046,
+   "p_final": 0.0007,
+   "shift": -0.3749,
    "farmers": 7,
    "called": 0,
    "answers_yes": 0,
-   "answers_no": 5
+   "answers_no": 2
   },
   {
    "pincode": "335711",
    "lat": 29.1431,
    "lon": 73.20963,
    "p_model": 0,
-   "p_final": 0.0009,
-   "shift": -0.1134,
+   "p_final": 0.0027,
+   "shift": 1.0112,
    "farmers": 4,
    "called": 0,
-   "answers_yes": 2,
-   "answers_no": 4
+   "answers_yes": 5,
+   "answers_no": 2
   },
   {
    "pincode": "335804",
    "lat": 29.31524,
    "lon": 73.88267,
    "p_model": 0,
-   "p_final": 0.0008,
-   "shift": -0.2108,
+   "p_final": 0.0004,
+   "shift": -0.8124,
    "farmers": 13,
    "called": 0,
-   "answers_yes": 3,
-   "answers_no": 13
+   "answers_yes": 2,
+   "answers_no": 11
   },
   {
    "pincode": "335805",
    "lat": 29.32094,
    "lon": 73.96433,
    "p_model": 0,
-   "p_final": 0.0008,
-   "shift": -0.2808,
+   "p_final": 0.0006,
+   "shift": -0.4352,
    "farmers": 6,
    "called": 0,
    "answers_yes": 1,
-   "answers_no": 6
+   "answers_no": 4
   },
   {
    "pincode": "335901",
    "lat": 30.09244,
    "lon": 73.9458,
    "p_model": 0,
-   "p_final": 0.0039,
-   "shift": 1.3763,
+   "p_final": 0.0016,
+   "shift": 0.4835,
    "farmers": 16,
    "called": 0,
-   "answers_yes": 16,
+   "answers_yes": 9,
    "answers_no": 15
   }
  ],
@@ -361,77 +361,77 @@
    "source": "replay",
    "p_final_mean": 0.0005,
    "called": 0,
-   "answered": 23,
-   "yes": 5,
-   "no": 18
+   "answered": 0,
+   "yes": 0,
+   "no": 0
   },
   {
    "night": "2026-01-07",
    "source": "replay",
-   "p_final_mean": 0.0011,
+   "p_final_mean": 0.0005,
    "called": 0,
-   "answered": 23,
-   "yes": 2,
-   "no": 21
+   "answered": 0,
+   "yes": 0,
+   "no": 0
   },
   {
    "night": "2026-01-08",
    "source": "replay",
-   "p_final_mean": 0.0012,
+   "p_final_mean": 0.0,
    "called": 0,
-   "answered": 25,
-   "yes": 2,
-   "no": 23
+   "answered": 0,
+   "yes": 0,
+   "no": 0
   },
   {
    "night": "2026-01-09",
    "source": "replay",
-   "p_final_mean": 0.0044,
+   "p_final_mean": 0.0026,
    "called": 0,
-   "answered": 24,
-   "yes": 1,
-   "no": 23
+   "answered": 0,
+   "yes": 0,
+   "no": 0
   },
   {
    "night": "2026-01-10",
    "source": "replay",
-   "p_final_mean": 0.0691,
-   "called": 17,
-   "answered": 29,
-   "yes": 28,
-   "no": 1
+   "p_final_mean": 0.0438,
+   "called": 0,
+   "answered": 3,
+   "yes": 3,
+   "no": 0
   },
   {
    "night": "2026-01-11",
    "source": "replay",
-   "p_final_mean": 0.5848,
-   "called": 288,
-   "answered": 217,
-   "yes": 27,
-   "no": 190
+   "p_final_mean": 0.3974,
+   "called": 273,
+   "answered": 207,
+   "yes": 25,
+   "no": 182
   },
   {
    "night": "2026-01-12",
    "source": "replay",
-   "p_final_mean": 0.0341,
+   "p_final_mean": 0.0218,
    "called": 0,
-   "answered": 21,
-   "yes": 2,
-   "no": 19
+   "answered": 3,
+   "yes": 0,
+   "no": 3
   },
   {
    "night": "2026-01-13",
    "source": "replay",
-   "p_final_mean": 0.3198,
-   "called": 147,
-   "answered": 123,
-   "yes": 105,
-   "no": 18
+   "p_final_mean": 0.2348,
+   "called": 105,
+   "answered": 92,
+   "yes": 81,
+   "no": 11
   },
   {
    "night": "2026-12-17",
    "source": "live",
-   "p_final_mean": 0.0016,
+   "p_final_mean": 0.0011,
    "called": 0,
    "answered": 0,
    "yes": 0,
@@ -441,132 +441,108 @@
  "reliability": [
   {
    "bin": "0.0-0.1",
-   "p_mean": 0.0099,
-   "reported_yes_rate": 0.2,
-   "n": 135
+   "p_mean": 0.0861,
+   "reported_yes_rate": 1.0,
+   "n": 3
   },
   {
    "bin": "0.1-0.2",
-   "p_mean": 0.1296,
-   "reported_yes_rate": 0.5,
-   "n": 8
+   "p_mean": 0.1383,
+   "reported_yes_rate": 0.4,
+   "n": 5
   },
   {
    "bin": "0.2-0.3",
-   "p_mean": 0.2383,
-   "reported_yes_rate": 0.8919,
-   "n": 37
+   "p_mean": 0.2312,
+   "reported_yes_rate": 0.717,
+   "n": 53
   },
   {
    "bin": "0.3-0.4",
-   "p_mean": 0.3689,
-   "reported_yes_rate": 0.3188,
-   "n": 69
+   "p_mean": 0.3586,
+   "reported_yes_rate": 0.2821,
+   "n": 117
   },
   {
    "bin": "0.4-0.5",
-   "p_mean": 0.4526,
-   "reported_yes_rate": 0.4706,
-   "n": 34
+   "p_mean": 0.4706,
+   "reported_yes_rate": 0.2157,
+   "n": 102
   },
   {
    "bin": "0.5-0.6",
-   "p_mean": 0.5534,
-   "reported_yes_rate": 0.5,
-   "n": 40
-  },
-  {
-   "bin": "0.6-0.7",
-   "p_mean": 0.646,
-   "reported_yes_rate": 0.4795,
-   "n": 73
-  },
-  {
-   "bin": "0.7-0.8",
-   "p_mean": 0.7256,
-   "reported_yes_rate": 0.1957,
-   "n": 46
-  },
-  {
-   "bin": "0.8-0.9",
-   "p_mean": 0.8694,
-   "reported_yes_rate": 0.129,
-   "n": 31
-  },
-  {
-   "bin": "0.9-1.0",
-   "p_mean": 0.9399,
-   "reported_yes_rate": 0.1667,
-   "n": 12
+   "p_mean": 0.5458,
+   "reported_yes_rate": 0.44,
+   "n": 25
   }
  ],
  "recent_answers": [
   {
-   "time": "08:59",
-   "pincode": "335023",
+   "time": "08:46",
+   "pincode": "335021",
    "answer": "yes",
    "was_called": true,
    "simulated": true
   },
   {
-   "time": "08:59",
-   "pincode": "335041",
+   "time": "08:45",
+   "pincode": "335001",
    "answer": "yes",
    "was_called": true,
    "simulated": true
   },
   {
-   "time": "08:58",
+   "time": "08:45",
+   "pincode": "335703",
+   "answer": "yes",
+   "was_called": false,
+   "simulated": true
+  },
+  {
+   "time": "08:44",
    "pincode": "335001",
    "answer": "no",
    "was_called": true,
    "simulated": true
   },
   {
-   "time": "08:58",
-   "pincode": "335027",
-   "answer": "no",
-   "was_called": true,
-   "simulated": true
-  },
-  {
-   "time": "08:57",
-   "pincode": "335708",
-   "answer": "no",
-   "was_called": false,
-   "simulated": true
-  },
-  {
-   "time": "08:57",
-   "pincode": "335711",
+   "time": "08:44",
+   "pincode": "335901",
    "answer": "yes",
    "was_called": true,
    "simulated": true
   },
   {
-   "time": "08:56",
-   "pincode": "335027",
-   "answer": "yes",
-   "was_called": true,
-   "simulated": true
-  },
-  {
-   "time": "08:56",
-   "pincode": "335027",
-   "answer": "yes",
-   "was_called": true,
-   "simulated": true
-  },
-  {
-   "time": "08:55",
+   "time": "08:43",
    "pincode": "335002",
    "answer": "yes",
    "was_called": true,
    "simulated": true
   },
   {
-   "time": "08:55",
-   "pincode": "335023",
+   "time": "08:43",
+   "pincode": "335041",
+   "answer": "yes",
+   "was_called": true,
+   "simulated": true
+  },
+  {
+   "time": "08:42",
+   "pincode": "335703",
+   "answer": "yes",
+   "was_called": false,
+   "simulated": true
+  },
+  {
+   "time": "08:42",
+   "pincode": "335707",
+   "answer": "yes",
+   "was_called": true,
+   "simulated": true
+  },
+  {
+   "time": "08:41",
+   "pincode": "335707",
    "answer": "yes",
    "was_called": true,
    "simulated": true

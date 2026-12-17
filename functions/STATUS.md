@@ -20,3 +20,9 @@ ml/artifacts model, which never saw 2025-26) -> real P(frost). Farmers and answe
 75% pick up; answer = ERA5 label at the PIN's grid point, 10% flipped, plus 4 frost-pocket PINs (335001, 335002,
 335022, 335025) saying yes with prob 0.30 when the label is no. Tonight stays on the live forecast. Dashboard has
 mode/replay_of and history[].source (docs/contracts.md); history = last 14 nights with data.
+
+## Call policy (updated)
+Morning: feedback call for every called farmer (reason after_alert) + random check (reason random_check) only for
+uncalled farmers at near-miss PINs (BORDERLINE_P_MIN 0.05 <= p < crop threshold), 10% seeded sample, max 1 per 14
+nights. Warm nights: none. See docs/contracts.md, tests/test_fn_morning.py, ml/call_volume.py (docs/call-volume.json),
+ml/feedback.py variant A2. The demo-seed description of "10% of the rest" above is superseded by this rule.
