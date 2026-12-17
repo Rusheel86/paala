@@ -1,0 +1,35 @@
+{
+  "_note": "Fixed, human-reviewed prompt text. Not generated at run time. Played with Amazon Polly (Kajal, hi-IN, neural). 'en' is a reference translation for reviewers only.",
+  "welcome": {
+    "hi": "पाला चेतावनी सेवा में आपका स्वागत है। कृपया अपने गाँव का छह अंकों का पिन कोड दबाएँ।",
+    "en": "Welcome to the Paala frost warning service. Please type your village's six-digit PIN code."
+  },
+  "invalid_pin": {
+    "hi": "यह पिन कोड अभी हमारी सेवा में नहीं है। कृपया दोबारा पिन कोड दबाएँ।",
+    "en": "This PIN code is not in our service yet. Please type the PIN code again."
+  },
+  "crop": {
+    "hi": "अपनी फसल चुनें। सरसों के लिए 1, आलू के लिए 2, चने के लिए 3, और सब्ज़ी के लिए 4 दबाएँ।",
+    "en": "Choose your crop. Press 1 for mustard, 2 for potato, 3 for chickpea, 4 for vegetables."
+  },
+  "signup_done": {
+    "hi": "धन्यवाद, आपका पंजीकरण हो गया है। जिस रात पाला पड़ने की संभावना होगी, हम आपको शाम को फ़ोन करेंगे। हफ़्ते में दो से ज़्यादा फ़ोन नहीं आएँगे।",
+    "en": "Thank you, you are registered. On nights when frost is likely we will call you in the evening. You will get no more than two calls a week."
+  },
+  "alert": {
+    "hi": "नमस्ते, यह पाला चेतावनी सेवा है। आज रात पाला पड़ने की संभावना है। शाम 6 से 8 बजे के बीच खेत में हल्की सिंचाई करें। फिर से सुनें: आज रात पाला पड़ने की संभावना है। शाम 6 से 8 बजे के बीच खेत में हल्की सिंचाई करें।",
+    "en": "Hello, this is the Paala frost warning service. Frost is likely tonight. Lightly irrigate your field between 6 and 8 in the evening. Again: frost is likely tonight. Lightly irrigate your field between 6 and 8 in the evening."
+  },
+  "feedback": {
+    "hi": "नमस्ते, यह पाला सेवा है। क्या आज सुबह आपके खेत में पाला दिखा? हाँ के लिए 1, नहीं के लिए 2 दबाएँ।",
+    "en": "Hello, this is the Paala service. Did you see frost in your field this morning? Press 1 for yes, 2 for no."
+  },
+  "feedback_thanks": {
+    "hi": "धन्यवाद। आपका जवाब आपके गाँव की चेतावनी को और सही बनाएगा।",
+    "en": "Thank you. Your answer will make your village's warning more accurate."
+  },
+  "invalid_key": {
+    "hi": "माफ़ कीजिए, यह बटन सही नहीं है।",
+    "en": "Sorry, that key is not valid."
+  }
+}
