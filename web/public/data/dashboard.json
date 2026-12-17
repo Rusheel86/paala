@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T20:26:26+05:30",
+ "generated_at": "2026-12-17T20:31:55+05:30",
  "night": "2026-12-17",
  "district": "Sri Ganganagar",
  "mode": "live",
@@ -358,6 +358,260 @@
  "history": [
   {
    "night": "2026-01-06",
+   "pins": [
+    {
+     "pincode": "335001",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335002",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335021",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335022",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335023",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335024",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335025",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335027",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335037",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335038",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335039",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335040",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335041",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335051",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335061",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335062",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335073",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335701",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335702",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335703",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335704",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335705",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335707",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335708",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335711",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335804",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335805",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335901",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    }
+   ],
    "source": "replay",
    "p_final_mean": 0.0005,
    "called": 0,
@@ -367,6 +621,260 @@
   },
   {
    "night": "2026-01-07",
+   "pins": [
+    {
+     "pincode": "335001",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335002",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335021",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335022",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335023",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335024",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335025",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335027",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335037",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335038",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335039",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335040",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335041",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335051",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335061",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335062",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335073",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335701",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335702",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335703",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335704",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335705",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335707",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335708",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335711",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335804",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335805",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335901",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    }
+   ],
    "source": "replay",
    "p_final_mean": 0.0005,
    "called": 0,
@@ -376,6 +884,260 @@
   },
   {
    "night": "2026-01-08",
+   "pins": [
+    {
+     "pincode": "335001",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335002",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335021",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335022",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335023",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335024",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335025",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335027",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335037",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335038",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335039",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335040",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335041",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335051",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335061",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335062",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335073",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335701",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335702",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335703",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335704",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335705",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335707",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335708",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335711",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335804",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335805",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335901",
+     "p_model": 0,
+     "p_final": 0,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    }
+   ],
    "source": "replay",
    "p_final_mean": 0.0,
    "called": 0,
@@ -385,6 +1147,260 @@
   },
   {
    "night": "2026-01-09",
+   "pins": [
+    {
+     "pincode": "335001",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335002",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335021",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335022",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335023",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335024",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335025",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335027",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335037",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335038",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335039",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335040",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335041",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335051",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335061",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335062",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335073",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335701",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335702",
+     "p_model": 0.0008,
+     "p_final": 0.0008,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335703",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335704",
+     "p_model": 0.0008,
+     "p_final": 0.0008,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335705",
+     "p_model": 0.0003,
+     "p_final": 0.0003,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335707",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335708",
+     "p_model": 0.0011,
+     "p_final": 0.0011,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335711",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335804",
+     "p_model": 0.0008,
+     "p_final": 0.0008,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335805",
+     "p_model": 0.0008,
+     "p_final": 0.0008,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335901",
+     "p_model": 0.0039,
+     "p_final": 0.0039,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    }
+   ],
    "source": "replay",
    "p_final_mean": 0.0026,
    "called": 0,
@@ -394,6 +1410,260 @@
   },
   {
    "night": "2026-01-10",
+   "pins": [
+    {
+     "pincode": "335001",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335002",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335021",
+     "p_model": 0.0263,
+     "p_final": 0.0263,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335022",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335023",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335024",
+     "p_model": 0.0263,
+     "p_final": 0.0263,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335025",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335027",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335037",
+     "p_model": 0.0124,
+     "p_final": 0.0124,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335038",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335039",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335040",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335041",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335051",
+     "p_model": 0.0263,
+     "p_final": 0.0263,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335061",
+     "p_model": 0.0456,
+     "p_final": 0.0456,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335062",
+     "p_model": 0.0124,
+     "p_final": 0.0124,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335073",
+     "p_model": 0.0263,
+     "p_final": 0.0263,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335701",
+     "p_model": 0.0917,
+     "p_final": 0.0917,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335702",
+     "p_model": 0.0124,
+     "p_final": 0.0124,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335703",
+     "p_model": 0.0917,
+     "p_final": 0.0917,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 1,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335704",
+     "p_model": 0.0124,
+     "p_final": 0.0124,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335705",
+     "p_model": 0.0124,
+     "p_final": 0.0124,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335707",
+     "p_model": 0.0917,
+     "p_final": 0.0917,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335708",
+     "p_model": 0.0917,
+     "p_final": 0.0917,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335711",
+     "p_model": 0.0917,
+     "p_final": 0.0917,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 1,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335804",
+     "p_model": 0.0124,
+     "p_final": 0.0124,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335805",
+     "p_model": 0.0124,
+     "p_final": 0.0124,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335901",
+     "p_model": 0.0749,
+     "p_final": 0.0749,
+     "shift": 0,
+     "called": 0,
+     "answers_yes": 1,
+     "answers_no": 0
+    }
+   ],
    "source": "replay",
    "p_final_mean": 0.0438,
    "called": 0,
@@ -403,6 +1673,260 @@
   },
   {
    "night": "2026-01-11",
+   "pins": [
+    {
+     "pincode": "335001",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 12,
+     "answers_yes": 4,
+     "answers_no": 3
+    },
+    {
+     "pincode": "335002",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 7,
+     "answers_yes": 2,
+     "answers_no": 3
+    },
+    {
+     "pincode": "335021",
+     "p_model": 0.2041,
+     "p_final": 0.2041,
+     "shift": 0,
+     "called": 3,
+     "answers_yes": 0,
+     "answers_no": 2
+    },
+    {
+     "pincode": "335022",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 16,
+     "answers_yes": 2,
+     "answers_no": 11
+    },
+    {
+     "pincode": "335023",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 9,
+     "answers_yes": 0,
+     "answers_no": 8
+    },
+    {
+     "pincode": "335024",
+     "p_model": 0.2041,
+     "p_final": 0.2041,
+     "shift": 0,
+     "called": 2,
+     "answers_yes": 0,
+     "answers_no": 1
+    },
+    {
+     "pincode": "335025",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 4,
+     "answers_yes": 1,
+     "answers_no": 2
+    },
+    {
+     "pincode": "335027",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 24,
+     "answers_yes": 1,
+     "answers_no": 16
+    },
+    {
+     "pincode": "335037",
+     "p_model": 0.3333,
+     "p_final": 0.3333,
+     "shift": 0,
+     "called": 14,
+     "answers_yes": 1,
+     "answers_no": 11
+    },
+    {
+     "pincode": "335038",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 6,
+     "answers_yes": 1,
+     "answers_no": 4
+    },
+    {
+     "pincode": "335039",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 10,
+     "answers_yes": 0,
+     "answers_no": 7
+    },
+    {
+     "pincode": "335040",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 17,
+     "answers_yes": 1,
+     "answers_no": 10
+    },
+    {
+     "pincode": "335041",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 5,
+     "answers_yes": 0,
+     "answers_no": 3
+    },
+    {
+     "pincode": "335051",
+     "p_model": 0.2041,
+     "p_final": 0.2041,
+     "shift": 0,
+     "called": 3,
+     "answers_yes": 0,
+     "answers_no": 4
+    },
+    {
+     "pincode": "335061",
+     "p_model": 0.4737,
+     "p_final": 0.4737,
+     "shift": 0,
+     "called": 13,
+     "answers_yes": 0,
+     "answers_no": 12
+    },
+    {
+     "pincode": "335062",
+     "p_model": 0.3333,
+     "p_final": 0.3333,
+     "shift": 0,
+     "called": 12,
+     "answers_yes": 0,
+     "answers_no": 11
+    },
+    {
+     "pincode": "335073",
+     "p_model": 0.2041,
+     "p_final": 0.2041,
+     "shift": 0,
+     "called": 4,
+     "answers_yes": 0,
+     "answers_no": 2
+    },
+    {
+     "pincode": "335701",
+     "p_model": 0.3733,
+     "p_final": 0.3733,
+     "shift": 0,
+     "called": 9,
+     "answers_yes": 1,
+     "answers_no": 8
+    },
+    {
+     "pincode": "335702",
+     "p_model": 0.3835,
+     "p_final": 0.3835,
+     "shift": 0,
+     "called": 4,
+     "answers_yes": 1,
+     "answers_no": 2
+    },
+    {
+     "pincode": "335703",
+     "p_model": 0.3733,
+     "p_final": 0.5736,
+     "shift": 0.8143,
+     "called": 14,
+     "answers_yes": 1,
+     "answers_no": 10
+    },
+    {
+     "pincode": "335704",
+     "p_model": 0.3835,
+     "p_final": 0.3835,
+     "shift": 0,
+     "called": 18,
+     "answers_yes": 3,
+     "answers_no": 9
+    },
+    {
+     "pincode": "335705",
+     "p_model": 0.391,
+     "p_final": 0.391,
+     "shift": 0,
+     "called": 9,
+     "answers_yes": 1,
+     "answers_no": 3
+    },
+    {
+     "pincode": "335707",
+     "p_model": 0.3733,
+     "p_final": 0.3733,
+     "shift": 0,
+     "called": 17,
+     "answers_yes": 1,
+     "answers_no": 7
+    },
+    {
+     "pincode": "335708",
+     "p_model": 0.2513,
+     "p_final": 0.2513,
+     "shift": 0,
+     "called": 2,
+     "answers_yes": 0,
+     "answers_no": 2
+    },
+    {
+     "pincode": "335711",
+     "p_model": 0.3733,
+     "p_final": 0.5736,
+     "shift": 0.8143,
+     "called": 4,
+     "answers_yes": 1,
+     "answers_no": 2
+    },
+    {
+     "pincode": "335804",
+     "p_model": 0.3835,
+     "p_final": 0.3835,
+     "shift": 0,
+     "called": 13,
+     "answers_yes": 2,
+     "answers_no": 11
+    },
+    {
+     "pincode": "335805",
+     "p_model": 0.3835,
+     "p_final": 0.3835,
+     "shift": 0,
+     "called": 6,
+     "answers_yes": 1,
+     "answers_no": 4
+    },
+    {
+     "pincode": "335901",
+     "p_model": 0.1966,
+     "p_final": 0.3622,
+     "shift": 0.8418,
+     "called": 16,
+     "answers_yes": 0,
+     "answers_no": 14
+    }
+   ],
    "source": "replay",
    "p_final_mean": 0.3974,
    "called": 273,
@@ -412,6 +1936,260 @@
   },
   {
    "night": "2026-01-12",
+   "pins": [
+    {
+     "pincode": "335001",
+     "p_model": 0.0917,
+     "p_final": 0.1147,
+     "shift": 0.249,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 3
+    },
+    {
+     "pincode": "335002",
+     "p_model": 0.0917,
+     "p_final": 0.0789,
+     "shift": -0.1646,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335021",
+     "p_model": 0.0102,
+     "p_final": 0.0074,
+     "shift": -0.3152,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335022",
+     "p_model": 0.0917,
+     "p_final": 0.0335,
+     "shift": -1.069,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335023",
+     "p_model": 0.0917,
+     "p_final": 0.0237,
+     "shift": -1.4243,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335024",
+     "p_model": 0.0102,
+     "p_final": 0.0085,
+     "shift": -0.1769,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335025",
+     "p_model": 0.0917,
+     "p_final": 0.0734,
+     "shift": -0.242,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335027",
+     "p_model": 0.0917,
+     "p_final": 0.0199,
+     "shift": -1.6044,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335037",
+     "p_model": 0.0456,
+     "p_final": 0.0182,
+     "shift": -0.9479,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335038",
+     "p_model": 0.0917,
+     "p_final": 0.0513,
+     "shift": -0.6253,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335039",
+     "p_model": 0.0917,
+     "p_final": 0.0258,
+     "shift": -1.3376,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335040",
+     "p_model": 0.0917,
+     "p_final": 0.0281,
+     "shift": -1.2518,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335041",
+     "p_model": 0.0917,
+     "p_final": 0.0418,
+     "shift": -0.8397,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335051",
+     "p_model": 0.0102,
+     "p_final": 0.006,
+     "shift": -0.5262,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335061",
+     "p_model": 0.0917,
+     "p_final": 0.0182,
+     "shift": -1.6977,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335062",
+     "p_model": 0.0456,
+     "p_final": 0.0127,
+     "shift": -1.3089,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335073",
+     "p_model": 0.0102,
+     "p_final": 0.0074,
+     "shift": -0.3152,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335701",
+     "p_model": 0.0039,
+     "p_final": 0.0017,
+     "shift": -0.8405,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335702",
+     "p_model": 0.0039,
+     "p_final": 0.0036,
+     "shift": -0.0885,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335703",
+     "p_model": 0.0039,
+     "p_final": 0.002,
+     "shift": -0.6532,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335704",
+     "p_model": 0.0039,
+     "p_final": 0.0025,
+     "shift": -0.4378,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335705",
+     "p_model": 0.0078,
+     "p_final": 0.0058,
+     "shift": -0.2942,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335707",
+     "p_model": 0.0039,
+     "p_final": 0.0018,
+     "shift": -0.7529,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335708",
+     "p_model": 0.0008,
+     "p_final": 0.0007,
+     "shift": -0.3749,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335711",
+     "p_model": 0.0039,
+     "p_final": 0.006,
+     "shift": 0.4308,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335804",
+     "p_model": 0.0039,
+     "p_final": 0.0017,
+     "shift": -0.8124,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335805",
+     "p_model": 0.0039,
+     "p_final": 0.0025,
+     "shift": -0.4352,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335901",
+     "p_model": 0.0208,
+     "p_final": 0.011,
+     "shift": -0.6404,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    }
+   ],
    "source": "replay",
    "p_final_mean": 0.0218,
    "called": 0,
@@ -421,6 +2199,260 @@
   },
   {
    "night": "2026-01-13",
+   "pins": [
+    {
+     "pincode": "335001",
+     "p_model": 0.4766,
+     "p_final": 0.5106,
+     "shift": 0.1358,
+     "called": 12,
+     "answers_yes": 9,
+     "answers_no": 2
+    },
+    {
+     "pincode": "335002",
+     "p_model": 0.4766,
+     "p_final": 0.4358,
+     "shift": -0.1646,
+     "called": 7,
+     "answers_yes": 4,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335021",
+     "p_model": 0.3976,
+     "p_final": 0.325,
+     "shift": -0.3152,
+     "called": 8,
+     "answers_yes": 6,
+     "answers_no": 2
+    },
+    {
+     "pincode": "335022",
+     "p_model": 0.4766,
+     "p_final": 0.2382,
+     "shift": -1.069,
+     "called": 4,
+     "answers_yes": 3,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335023",
+     "p_model": 0.4766,
+     "p_final": 0.1798,
+     "shift": -1.4243,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335024",
+     "p_model": 0.3976,
+     "p_final": 0.3561,
+     "shift": -0.1769,
+     "called": 8,
+     "answers_yes": 5,
+     "answers_no": 1
+    },
+    {
+     "pincode": "335025",
+     "p_model": 0.4766,
+     "p_final": 0.4169,
+     "shift": -0.242,
+     "called": 4,
+     "answers_yes": 3,
+     "answers_no": 1
+    },
+    {
+     "pincode": "335027",
+     "p_model": 0.4766,
+     "p_final": 0.1547,
+     "shift": -1.6044,
+     "called": 0,
+     "answers_yes": 1,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335037",
+     "p_model": 0.0218,
+     "p_final": 0.0086,
+     "shift": -0.9479,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335038",
+     "p_model": 0.4766,
+     "p_final": 0.3277,
+     "shift": -0.6253,
+     "called": 6,
+     "answers_yes": 4,
+     "answers_no": 1
+    },
+    {
+     "pincode": "335039",
+     "p_model": 0.4766,
+     "p_final": 0.1929,
+     "shift": -1.3376,
+     "called": 0,
+     "answers_yes": 1,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335040",
+     "p_model": 0.4766,
+     "p_final": 0.2066,
+     "shift": -1.2518,
+     "called": 7,
+     "answers_yes": 5,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335041",
+     "p_model": 0.4766,
+     "p_final": 0.2823,
+     "shift": -0.8397,
+     "called": 2,
+     "answers_yes": 2,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335051",
+     "p_model": 0.3976,
+     "p_final": 0.2805,
+     "shift": -0.5262,
+     "called": 3,
+     "answers_yes": 3,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335061",
+     "p_model": 0.4766,
+     "p_final": 0.1429,
+     "shift": -1.6977,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335062",
+     "p_model": 0.0218,
+     "p_final": 0.006,
+     "shift": -1.3089,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335073",
+     "p_model": 0.3976,
+     "p_final": 0.325,
+     "shift": -0.3152,
+     "called": 7,
+     "answers_yes": 7,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335701",
+     "p_model": 0.3889,
+     "p_final": 0.2154,
+     "shift": -0.8405,
+     "called": 7,
+     "answers_yes": 4,
+     "answers_no": 2
+    },
+    {
+     "pincode": "335702",
+     "p_model": 0.2041,
+     "p_final": 0.1901,
+     "shift": -0.0885,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335703",
+     "p_model": 0.3889,
+     "p_final": 0.2488,
+     "shift": -0.6532,
+     "called": 5,
+     "answers_yes": 5,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335704",
+     "p_model": 0.2041,
+     "p_final": 0.142,
+     "shift": -0.4378,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335705",
+     "p_model": 0.1212,
+     "p_final": 0.0932,
+     "shift": -0.2942,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335707",
+     "p_model": 0.3889,
+     "p_final": 0.2306,
+     "shift": -0.7529,
+     "called": 10,
+     "answers_yes": 8,
+     "answers_no": 1
+    },
+    {
+     "pincode": "335708",
+     "p_model": 0.1212,
+     "p_final": 0.0866,
+     "shift": -0.3749,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335711",
+     "p_model": 0.3889,
+     "p_final": 0.4947,
+     "shift": 0.4308,
+     "called": 4,
+     "answers_yes": 3,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335804",
+     "p_model": 0.2041,
+     "p_final": 0.1022,
+     "shift": -0.8124,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335805",
+     "p_model": 0.2041,
+     "p_final": 0.1423,
+     "shift": -0.4352,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335901",
+     "p_model": 0.3733,
+     "p_final": 0.239,
+     "shift": -0.6404,
+     "called": 11,
+     "answers_yes": 8,
+     "answers_no": 1
+    }
+   ],
    "source": "replay",
    "p_final_mean": 0.2348,
    "called": 105,
@@ -430,6 +2462,260 @@
   },
   {
    "night": "2026-12-17",
+   "pins": [
+    {
+     "pincode": "335001",
+     "p_model": 0,
+     "p_final": 0.0021,
+     "shift": 0.7296,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335002",
+     "p_model": 0,
+     "p_final": 0.0017,
+     "shift": 0.5355,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335021",
+     "p_model": 0,
+     "p_final": 0.002,
+     "shift": 0.7158,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335022",
+     "p_model": 0,
+     "p_final": 0.0006,
+     "shift": -0.5341,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335023",
+     "p_model": 0,
+     "p_final": 0.0002,
+     "shift": -1.4243,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335024",
+     "p_model": 0,
+     "p_final": 0.0025,
+     "shift": 0.9002,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335025",
+     "p_model": 0,
+     "p_final": 0.0013,
+     "shift": 0.2447,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335027",
+     "p_model": 0,
+     "p_final": 0.0003,
+     "shift": -1.3652,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335037",
+     "p_model": 0,
+     "p_final": 0.0004,
+     "shift": -0.9479,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335038",
+     "p_model": 0,
+     "p_final": 0.0011,
+     "shift": 0.071,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335039",
+     "p_model": 0,
+     "p_final": 0.0004,
+     "shift": -0.9968,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335040",
+     "p_model": 0,
+     "p_final": 0.0007,
+     "shift": -0.3237,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335041",
+     "p_model": 0,
+     "p_final": 0.0008,
+     "shift": -0.1672,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335051",
+     "p_model": 0,
+     "p_final": 0.0015,
+     "shift": 0.4019,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335061",
+     "p_model": 0,
+     "p_final": 0.0002,
+     "shift": -1.6977,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335062",
+     "p_model": 0,
+     "p_final": 0.0003,
+     "shift": -1.3089,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335073",
+     "p_model": 0,
+     "p_final": 0.0034,
+     "shift": 1.2246,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335701",
+     "p_model": 0,
+     "p_final": 0.0009,
+     "shift": -0.1555,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335702",
+     "p_model": 0,
+     "p_final": 0.0009,
+     "shift": -0.0885,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335703",
+     "p_model": 0,
+     "p_final": 0.0012,
+     "shift": 0.1741,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335704",
+     "p_model": 0,
+     "p_final": 0.0006,
+     "shift": -0.4378,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335705",
+     "p_model": 0,
+     "p_final": 0.0007,
+     "shift": -0.2942,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335707",
+     "p_model": 0,
+     "p_final": 0.0016,
+     "shift": 0.4863,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335708",
+     "p_model": 0,
+     "p_final": 0.0007,
+     "shift": -0.3749,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335711",
+     "p_model": 0,
+     "p_final": 0.0027,
+     "shift": 1.0112,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335804",
+     "p_model": 0,
+     "p_final": 0.0004,
+     "shift": -0.8124,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335805",
+     "p_model": 0,
+     "p_final": 0.0006,
+     "shift": -0.4352,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    },
+    {
+     "pincode": "335901",
+     "p_model": 0,
+     "p_final": 0.0016,
+     "shift": 0.4835,
+     "called": 0,
+     "answers_yes": 0,
+     "answers_no": 0
+    }
+   ],
    "source": "live",
    "p_final_mean": 0.0011,
    "called": 0,

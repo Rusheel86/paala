@@ -57,6 +57,9 @@ def test_nightly_chain_and_feedback_loop(aws):
     dash = pc.s3_get_json("dashboard/latest.json")
     assert dash["totals"]["called_tonight"] == 5 and dash["simulated"] is True and len(dash["pins"]) == 28
     assert "phone" not in json.dumps(dash)
+    h = dash["history"][-1]
+    assert h["night"] == N1 and len(h["pins"]) == 28 and sum(p["called"] for p in h["pins"]) == 5
+    assert set(h["pins"][0]) == {"pincode", "p_model", "p_final", "shift", "called", "answers_yes", "answers_no"}
 
     # morning: all 5 were called -> all 5 get the feedback call
     m = morning.handler({"night": N1})

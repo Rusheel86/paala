@@ -40,7 +40,18 @@ def build_dashboard(night, now=None):
         fs = [f for f in fb if f["night"] == n]
         c = sum(1 for x in calls if x["sk"] == f"{n}#alert" and x.get("status") != "failed")
         if rs or fs or c:
-            history.append(dict(night=n, source="replay" if n in replay_nights else "live", p_final_mean=round(sum(rs) / len(rs), 4) if rs else 0.0, called=c,
+            rn = {r["pincode"]: r for r in risk if r["night"] == n}
+            cn = {}
+            for x in calls:
+                if x["sk"] == f"{n}#alert" and x.get("status") != "failed":
+                    cn[pin_of.get(x["farmer_id"])] = cn.get(pin_of.get(x["farmer_id"]), 0) + 1
+            hp = [dict(pincode=p["pincode"], p_model=round(rn[p["pincode"]]["p_model"], 4),
+                       p_final=round(rn[p["pincode"]]["p_final"], 4), shift=round(rn[p["pincode"]]["shift"], 4),
+                       called=cn.get(p["pincode"], 0),
+                       answers_yes=sum(1 for f in fs if f["pincode"] == p["pincode"] and f["answer"] == 1),
+                       answers_no=sum(1 for f in fs if f["pincode"] == p["pincode"] and f["answer"] == 2))
+                  for p in pins if p["pincode"] in rn]
+            history.append(dict(night=n, pins=hp, source="replay" if n in replay_nights else "live", p_final_mean=round(sum(rs) / len(rs), 4) if rs else 0.0, called=c,
                                 answered=len(fs), yes=yes(fs), no=len(fs) - yes(fs)))
 
     reliability = []

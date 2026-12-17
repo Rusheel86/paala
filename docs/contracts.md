@@ -124,3 +124,7 @@ neural (`Kajal`, `LanguageCode=hi-IN`); audio cached in S3 `prompts/<id>.mp3`.
 real past nights replayed by `demo-seed` that are inside the history window, else `null`. Each `history` entry has
 `source`: `"replay"` (real past forecast + real ERA5 label, simulated farmers/answers) or `"live"`. History is the
 last 14 nights that have any data, not 14 calendar days.
+
+Each `history[]` entry also has `pins`: `[{pincode, p_model, p_final, shift, called, answers_yes, answers_no}]` for
+that night (the shift in force that night; `called` = alert calls to farmers in that PIN; answers = feedback for
+that night). lat/lon are only in the top-level `pins`.
