@@ -14,3 +14,5 @@ data/cache/
 ml/artifacts/
 .localstack/
 .claude/
+.paala_local/
+functions/model.json
