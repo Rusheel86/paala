@@ -26,7 +26,7 @@ In a nine-winter backtest, Paala caught 41.7% of frost-risk nights with 0.68 fal
 41.7% and 0.77 for a plain rule that calls when the forecast minimum is 3 C or lower. The difference is within
 the noise of the test. Paala's probabilities are better calibrated (Brier score 0.0109 against 0.0211). In a test that used
 eight weather stations as stand-in farmers, recalibrating from their answers lowered the Brier score from 0.0522 to
-0.0401. Paala runs on Amazon Connect, Amazon Polly, AWS Step Functions, AWS Lambda, Amazon DynamoDB, Amazon S3 and
+0.0448. Paala runs on Amazon Connect, Amazon Polly, AWS Step Functions, AWS Lambda, Amazon DynamoDB, Amazon S3 and
 Amazon SageMaker. The pilot has not yet called a real farmer.
 
 ## Customer FAQ
@@ -34,8 +34,9 @@ Amazon SageMaker. The pilot has not yet called a real farmer.
 **Do I need a smartphone or internet?** No. Sign-up and every call use voice and the keypad.
 
 **How often will you call?** Only when frost is likely at your PIN code, and never more than twice in any seven nights.
-In the Sri Ganganagar backtest, calling at a probability of 0.2 or above meant 1.49 calls per farmer per season (1 December to 15 February), and 0.3 or above meant 0.75.
-Morning question calls are extra: one after each warning, plus a random 10% sample of other farmers each night.
+In the backtest, a Sri Ganganagar farmer would get about 1.1 warning calls per season (1 December to 15 February), crop mix
+weighted (`docs/call-volume.json`); potato and vegetable growers are called more often than mustard and chickpea growers.
+Morning question calls are extra: one after each warning, and occasionally one on a morning after a near miss (see below).
 
 **What if there is no frost after you call?** You irrigated lightly for one evening. In the backtest, about 0.7 calls
 per farmer per season were false alarms. Pressing 2 the next morning makes the forecast for your PIN a little lower next time.
@@ -50,23 +51,31 @@ dashboard. The dashboard shows PIN-level counts.
 
 ## Internal FAQ
 
-**What is the real cost per farmer per season?** Detail and sources: `docs/costs.md`. A farmer gets about 11.5 calls
-a season (1.49 alerts, 1.49 morning calls after alerts, 7.55 random-sample morning calls, and one sign-up call).
-Amazon Connect voice service at $0.038 per minute, billed per second, is $0.105. Outbound telephony bills per
-second with a 60-second minimum per call, so 11.5 minutes; the India per-minute rate was not found on AWS pages, so
-the total is $0.105 + 11.5 x rate, plus about $0.0007 for the rest of AWS (estimate). At 1,000 farmers voice service
-is about $105 a season; at 100,000 about $10,500 plus telephony. About 78% of calls are the random feedback sample;
-that fraction is one setting (`FEEDBACK_SAMPLE`).
+**What is the real cost per farmer per season?** Detail and sources: `docs/costs.md`. Across all 92 grid points a farmer
+gets about 3 calls a season: 0.85 warnings, 0.85 morning questions after warnings, 0.27 near-miss checks and one sign-up
+call (Sri Ganganagar pilot points: 1.08, 1.08, 0.33 and 1, so 3.5). Amazon Connect voice service at $0.038 per minute,
+billed per second, is $0.046 (pilot $0.051). Outbound telephony bills per second with a 60-second minimum per call, so 2.97
+minutes; the India per-minute rate was not found on AWS pages, so the total is **$0.046 + 2.97 x T** (pilot $0.051 + 3.49 x T),
+where T is the telephony rate per minute, plus about $0.0002 for the rest of AWS (estimate). At 1,000 farmers voice
+service is about $46 a season; at 100,000 about $4,600, plus telephony.
+
+**Why not ask everyone every morning?** The model must learn about frost it missed, which happens on nights Paala did
+not call. But calling every farmer would cost money and wear out their patience. So a random check goes only to
+farmers whose PIN had a near miss (probability from 0.05 up to their crop's call threshold), a 10% sample of them,
+at most once per farmer per 14 nights, and never on warm nights. Under the first design (10% of all uncalled farmers
+every night) random checks were about 78% of calls; now they are about 14% (`docs/costs.md`).
 
 **Does it work better than the plain rule?** Not on catches or false alarms in this backtest. The bootstrap interval over the
 nine winters for the difference includes zero (-7.0 to +5.5 points caught; -0.37 to +0.15 false calls). In the latest winter
 (2025-26), the rule caught 54.8% and Paala 35.5%, with fewer calls. The case for Paala is the probabilities and the
 feedback loop, not the headline catch rate.
 
-**Does the feedback loop help?** On the station test, yes for the error score and for per-site over district-wide
-shifts: Brier 0.0522 to 0.0401 (95% interval [-0.0195, -0.0057]), against 0.0435 for one district-wide shift. False calls rose from 0.30
-to 0.43 per site per season, and part of the gain is the correction of a warm bias in the label. A station is not a
-farmer; no real answers exist yet.
+**Does the feedback loop help?** On the station test with the policy that is deployed (answers from called farmers plus
+near-miss checks, "A2"), the Brier score fell from 0.0522 to 0.0448 (95% interval [-0.0115, -0.0038]). The share of
+answered-frost nights caught rose from 13.5% to 17.3%, but that interval includes zero ([-1.0, 9.1] points). False calls
+rose from 0.30 to 0.42 per site per season. If more farmers answered (scenario A, a random 10% of all other nights),
+the Brier score would be 0.0401, and in that scenario per-site shifts also beat one district-wide shift (0.0435). Part
+of the gain is the correction of a warm bias in the label. A station is not a farmer; no real answers exist yet.
 
 **Why fixed prompts rather than a language model?** The message is a safety instruction. It is short, reviewed in advance and
 the same every time. A generated sentence could add a wrong detail.

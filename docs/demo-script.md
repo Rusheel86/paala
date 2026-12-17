@@ -6,8 +6,8 @@ Amazon Connect is confirmed working (TODO(verify): Connect status on the day). R
 
 **Numbers that are simulated:** every farmer, sign-up, alert, answer and the dashboard's counts, shifts and
 "predicted vs reported" chart come from the fixed-seed demo generator (`scripts/demo_seed.py`) and the live simulator.
-The dashboard badge says "Simulated data". The weather in the seed is a real Open-Meteo forecast with an added synthetic
-cold snap. **Numbers that are real:** the backtest and station-test results and the pricing (all from the repo or
+The dashboard badge says "Simulated data". The weather in the seed is real: archived Open-Meteo forecasts replayed for 6 to 13 January 2026
+(`scripts/demo_seed.py`). Tonight's live run places no calls (warm December), so do not rely on it for the demo. **Numbers that are real:** the backtest and station-test results and the pricing (all from the repo or
 AWS pages). Say "simulated" out loud where marked.
 
 Setup before recording: `uv run python tasks.py demo-seed` then `uv run python tasks.py local` (TODO(verify): commands),
@@ -43,11 +43,13 @@ dashboard open at `/`, simulator at `/phone` in a second tab, simulator phone nu
 
 - **On screen:** Dashboard at `/`. "Simulated data" badge visible.
 - **Narration:** "The dashboard shows frost risk by PIN code. Each morning answer shifts the forecast for that PIN. This
-  switch shows the difference. With farmer answers, and forecast model only. These farmers are simulated, so the
-  switch shows the mechanism, not a result. On the right, each line is one PIN: hollow dot before the answers, filled dot
-  after. Farmers are the weather stations. Phone numbers never appear on this page."
-- **Click path:** point at the map (colours by P(frost)) -> click "Forecast model only" -> pause 3 s -> click "With farmer
-  answers" -> pause -> hover the "What the answers changed" panel -> scroll slowly past the "Morning answers, as they arrive" list.
+  switch shows the difference. With farmer answers, and forecast model only. This is a real cold night from January 2026, replayed with simulated
+  farmers, so the switch shows the mechanism, not a result. On the right, each line is one PIN: hollow dot before the answers, filled dot
+  after. Farmers are the weather stations."
+- **Click path:** in the history strip, click the replayed night of 11 January 2026 so the map shows that night (the web
+  task is adding this; TODO(verify) the control and label once it lands) -> point at the map (colours by P(frost)) -> click
+  "Forecast model only" -> pause 3 s -> click "With farmer answers" -> pause -> hover the "What the answers changed" panel ->
+  scroll slowly past the "Morning answers, as they arrive" list.
 
 ## 2:00 to 2:35  Architecture
 
@@ -66,9 +68,9 @@ dashboard open at `/`, simulator at `/phone` in a second tab, simulator phone nu
 - **Narration:** "Backtest, nine winters, leave-one-winter-out. Against a plain forecast-temperature rule, Paala
   catches the same share of frost-risk nights, 41.7 per cent, with slightly fewer false calls: 0.68 against 0.77 per farmer
   per season. That difference is not statistically clear, and we say so. Its probabilities are better calibrated: Brier
-  0.0109 against 0.0211. In a station test, learning from answers cut the error from 0.0522 to 0.0401. Cost: about eleven
-  calls per farmer per season, around ten cents of Connect voice charges. The India telephony rate we could not confirm,
-  so we do not quote a total. Everything is in the repository."
+  0.0109 against 0.0211. In a station test, learning from answers cut the error from 0.0522 to 0.0448. Cost: about three
+  calls per farmer per season, around five cents of Connect voice charges. The India telephony rate we could not confirm,
+  so we do not quote a total."
 - **Click path:** none.
 
 ## Checks before submitting

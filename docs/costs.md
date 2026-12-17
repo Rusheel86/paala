@@ -37,46 +37,50 @@ Two kinds of source:
 
 | Item | Value | Source |
 |---|---|---|
-| Alert calls per farmer per season | 1.49 (call at P >= 0.2) or 0.75 (P >= 0.3). These are the Sri Ganganagar pilot-point figures, "calls per farmer per season". Crops use 0.20 (potato, vegetables) or 0.30 (mustard, chickpea), so a real mix lies between the two. | `docs/results.md`, section 6, pilot table, 9 winters leave-one-winter-out |
-| Feedback call after each alert | 1 per alert call (everyone called gets asked next morning) | `docs/contracts.md`, `functions/morning.py` |
-| Random feedback sample | 10% of the farmers *not* called that night, every night: 0.10 x (77 - alerts) = 7.55 calls (A = 1.49) or 7.63 (A = 0.75) per farmer per season | `functions/morning.py` (`FEEDBACK_SAMPLE`, per-night sample of the uncalled) |
+| Calls per farmer per season, crop-mix weighted | **All 92 grid points: 0.85 alerts + 0.85 feedback after alerts + 0.27 random checks = 1.97.** **Sri Ganganagar pilot points: 1.08 + 1.08 + 0.33 = 2.49.** Both exclude the sign-up call. Mix used: mustard 40%, potato 20%, chickpea 15%, vegetables 25% (the demo seed's mix, `scripts/demo_seed.py`; the real mix is unknown). | `docs/call-volume.json` (leave-one-winter-out probabilities, 9 winters) |
+| Feedback call after each alert | 1 per alert | `docs/contracts.md` |
+| Random check policy | Only for uncalled farmers whose PIN had a near miss, 0.05 <= P(frost) < their crop threshold; 10% of those are sampled; at most one per farmer per 14 nights; none on warm nights | `docs/contracts.md` (`morning.handler`), `docs/call-volume.json` |
 | Sign-up call | 1 per farmer, 45 seconds | task brief |
-| Alert call length | 20 seconds | task brief. The Hindi alert prompt repeats itself, so the real audio may be longer; measure it once the Polly audio exists. TODO(verify) |
-| Feedback call length | 10 seconds | task brief. TODO(verify) against the real prompt audio |
+| Alert call length | 20 seconds | task brief. The Hindi alert prompt repeats itself, so real audio may be longer. TODO(verify) against the real prompt audio |
+| Feedback and random-check call length | 10 seconds | task brief. TODO(verify) |
 | Every placed call is answered and billed | yes (upper bound; unanswered calls may not bill, not checked) | assumption |
-| Voice service billing | per second, 10-second minimum: 20 s, 10 s and 45 s are billed as they are | Connect appendix |
-| Telephony billing | per second, **60-second minimum per outbound interaction**: every call here (all under 60 s) bills one full minute | Connect appendix |
-| Sign-up direction | treated as one call billed at the same 60-second minimum; the inbound rate is also unknown | assumption. TODO(verify) how the missed-call sign-up is implemented in Connect |
+| Voice service billing | per second, 10-second minimum | Connect appendix |
+| Telephony billing | per second, **60-second minimum per outbound interaction**: every call here is under 60 s, so each bills one minute | Connect appendix |
+| Sign-up direction | treated as one call at the same 60-second minimum; the inbound rate is also unknown | assumption. TODO(verify) how the missed-call sign-up works in Connect |
 
 ### Result
 
-Per farmer per season:
-
-| | A = 1.49 (P >= 0.2) | A = 0.75 (P >= 0.3) |
+| Per farmer per season | All points | Pilot points |
 |---|---|---|
-| Alert calls | 1.49 | 0.75 |
-| Feedback calls after alerts | 1.49 | 0.75 |
-| Random-sample feedback calls | 7.55 | 7.63 |
+| Alert calls | 0.85 | 1.08 |
+| Feedback after alerts | 0.85 | 1.08 |
+| Random checks | 0.27 | 0.33 |
 | Sign-up call | 1 | 1 |
-| **Total calls** | **11.53** | **10.13** |
-| Voice-service seconds (20 s, 10 s, 45 s) | 165 s = 2.75 min | 144 s = 2.40 min |
-| Telephony minutes billed (60 s minimum each) | 11.53 | 10.13 |
-| **Connect voice service at $0.038/min** | **$0.105** | **$0.091** |
-| Connect voice service at $0.018/min (Basic) | $0.050 | $0.043 |
-| Telephony | 11.53 min x T | 10.13 min x T |
+| **Total calls** | **2.97** | **3.49** |
+| Voice-service seconds (20 s, 10 s, 45 s) | 73 s = 1.22 min | 81 s = 1.34 min |
+| Telephony minutes billed (60 s minimum each) | 2.97 | 3.49 |
+| **Connect voice service at $0.038/min** | **$0.046** | **$0.051** |
+| Connect voice service at $0.018/min (Basic) | $0.022 | $0.024 |
+| Telephony | 2.97 min x T | 3.49 min x T |
 
-**T, the India outbound telephony rate per minute, could not be found, so the total is stated as a formula:**
+**T, the India outbound telephony rate per minute, could not be found, so the total is a formula:**
 
-- Cost per farmer per season = $0.105 + 11.53 x T (A = 1.49), or $0.091 + 10.13 x T (A = 0.75), plus about $0.001 of infrastructure (section 3).
-- Each $0.01 per minute of T adds $0.115 (A = 1.49) or $0.101 (A = 0.75).
-- For reference only, not a quote: if T were $0.02, $0.04 or $0.08 per minute the total would be $0.34, $0.57 or $1.03 (A = 1.49) and $0.29, $0.50 or $0.90 (A = 0.75).
+- Cost per farmer per season = **$0.046 + 2.97 x T** (all points) or **$0.051 + 3.49 x T** (pilot), plus about
+  $0.0002 per farmer of other AWS services (section 3).
+- Each $0.01 per minute of T adds $0.030 (all points) or $0.035 (pilot).
+- For illustration only, not a quote: T = $0.02, $0.04, $0.08 per minute gives $0.11, $0.17, $0.28 (all points) and
+  $0.12, $0.19, $0.33 (pilot).
 
 Observations from the arithmetic:
 
-- Calls are the cost. Roughly 78% of all calls are the random 10% feedback sample, not the frost alerts. With the sample switched off the pilot would make 3.98 calls (A = 1.49) or 2.5 calls (A = 0.75) per farmer, and voice-service cost would be $0.057 or $0.043. The sample is what keeps answers coming from villages that were not warned, so it is a design choice that sets the price; a lower fraction (for example 3%) is a one-line config change (`FEEDBACK_SAMPLE`).
+- Random checks are now about 14% of the alert, feedback and check calls (0.27 of 1.97; 0.33 of 2.49). They were
+  about 78% under the earlier "10% of every uncalled farmer, every night" rule (7.5 random calls per farmer per
+  season). Restricting checks to near-miss PINs cut the call volume by about a factor of three and the voice charge
+  from $0.105 to $0.051 (pilot).
+- The sign-up call is now a large part of the total: 1 of 3.49 calls, and 45 of 81 voice seconds.
 - The 60-second telephony minimum means shortening the prompts below a minute does not reduce the telephony part.
-- Pickup is not modelled. The simulated demo assumes 75% pick up (`scripts/demo_seed.py`); a real figure is unknown.
-- These alert counts come from 8 grid points and 9 winters of reanalysis-based labels (see the limitations in `docs/results.md`), not from field data.
+- Pickup is not modelled. The demo assumes 75% pick up (`scripts/demo_seed.py`); the real figure is unknown.
+- Call volumes come from 8 pilot points (92 for all points) and 9 winters of reanalysis-based labels, not field data.
 
 ## 3. Infrastructure
 
@@ -98,36 +102,35 @@ CloudWatch dashboards beyond three.
 ### Variable, per 1,000 farmers per season
 
 Estimate from unit rates and stated guesses, not a measurement: 2 Step Functions transitions per Map item plus 7 per
-run, two runs a day; 1.5 s average Lambda duration at 256 MB on Arm; 3 DynamoDB writes per call item.
+run, two runs a day; 1.5 s average Lambda duration at 256 MB on Arm; 3 DynamoDB writes per call item. Call items per
+1,000 farmers per season: 1,969 (all points, 0.85 + 0.85 + 0.27, times 1,000).
 
-| Item | A = 1.49 | Basis |
+| Item | All points | Basis |
 |---|---|---|
-| Call items per 1,000 farmers per season | 10,531 | (1.49 + 9.04) x 1,000 |
-| Step Functions | $0.63 | 22,140 transitions x $0.0000285 |
-| Lambda | $0.06 | 10,531 + 1,078 invocations |
-| DynamoDB writes | $0.02 | 3 x 10,531 x $0.71 per million |
+| Step Functions | $0.14 | about 5,000 transitions x $0.0000285 |
+| Lambda | $0.02 | about 3,000 invocations, Arm, 256 MB |
+| DynamoDB writes | $0.004 | 3 x 1,969 x $0.71 per million |
 | Polly | $0.012 once | 766 characters in `flows/prompts_hi.json` x $16 per million, if every prompt is synthesised once (before free tier) |
-| **Total, excluding Connect** | **about $0.7 per 1,000 farmers, $0.0007 per farmer** | |
+| **Total, excluding Connect** | **about $0.16 per 1,000 farmers, $0.0002 per farmer** | |
 
 ### SageMaker training
 
 $0.121 per hour for one ml.m5.large. A job's length has not been measured here; a 10-minute job would cost about $0.02
 (arithmetic). No endpoint is created, so there is no hosting charge.
 
-## 4. Scaling
+## 4. Scaling (all-points call volume, 2.97 calls per farmer)
 
-Connect voice service uses $0.038 per minute; the telephony part is shown as the unknown multiplier. Infrastructure uses
-the estimate above (0.0007 dollars per farmer), plus the fixed cost.
+Connect voice service at $0.038 per minute; the telephony part stays as the unknown multiplier.
 
-| Farmers | Calls per season (A = 1.49) | Connect voice service | Telephony | Infrastructure (est.) |
+| Farmers | Calls per season | Connect voice service | Telephony | Other AWS (est.) |
 |---|---|---|---|---|
-| 300 (demo seed size) | 3,459 | $31 | 3,459 min x T | $0.2 |
-| 1,000 | 11,531 | $105 | 11,531 min x T | $0.7 |
-| 100,000 | 1,153,100 | $10,463 | 1,153,100 min x T | $70 |
+| 300 (demo seed size) | 891 | $14 | 891 min x T | $0.07 |
+| 1,000 | 2,969 | $46 | 2,969 min x T | $0.16 |
+| 100,000 | 296,929 | $4,635 | 296,929 min x T | $13 |
 
 The 100,000 line is multiplication by the unit rates. It is not a statement that the current code runs at that size:
 `morning.handler` and `select_calls.handler` read whole tables with a scan, and Step Functions has limits on state
 payload size and Map concurrency that the current design (`MaxConcurrency 5`, the list passed in the state) would hit
 well before 100,000 farmers. TODO(verify): the exact Step Functions limits. A larger deployment needs a queue and
-per-farmer fan-out. Pilot cost in total is dominated by Connect either way. Any telephony rate above about $0.01 per
-minute makes telephony the larger part.
+per-farmer fan-out. Connect charges dominate either way, and any telephony rate above about $0.015 per minute makes
+telephony the larger part.
