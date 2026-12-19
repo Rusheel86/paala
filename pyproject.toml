@@ -11,7 +11,7 @@ dependencies = [
     "matplotlib",
     "pyarrow",
     "pytest",
-    "boto3",
+    "boto3[crt]",
     "moto[dynamodb,s3,cloudwatch]",
 ]
 

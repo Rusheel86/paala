@@ -85,13 +85,15 @@ def seed():
                                 "simulated": True})
             assert r["status"] == "ok"
         phone = {f["farmer_id"]: f["phone"] for f in pc.scan_all("farmers")}
+        forecasts = {}
         for n in nights:
             locs = {}
             for pin in pins:
                 h = hourly[pinmap[pin]["point_id"]]
                 lo = h["time"].index(f"{pc.night_offset(n, -1)}T00:00")
                 locs[pin] = {k: v[lo:lo + 72] for k, v in h.items()}
-            pc.s3_put_json(f"forecasts/{n}.json", {"night": n, "source": "replay", "locations": locs})
+            forecasts[n] = {"night": n, "source": "replay", "locations": locs}
+            pc.s3_put_json(f"forecasts/{n}.json", forecasts[n])
             recalibrate.handler({"night": n})
             score.handler({"night": n})
             for s in select_calls.handler({"night": n}):
@@ -112,6 +114,8 @@ def seed():
                                 "answer": "1" if yes else "2",
                                 "created_at": f"{pc.night_offset(n, 1)}T08:{(minute // 2) % 60:02d}:00+05:30"})
         aws_local.dump_state(STATE)
+        (STATE.parent / "model_replay.json").write_text(json.dumps(model_json))
+        (STATE.parent / "replay_forecasts.json").write_text(json.dumps(forecasts))   # for scripts/seed_aws.py
         fb = pc.scan_all("feedback")
         calls = pc.scan_all("calls")
         p_all = [r["p_model"] for r in pc.scan_all("risk")]

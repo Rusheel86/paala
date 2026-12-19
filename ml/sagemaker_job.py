@@ -20,7 +20,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bucket", required=True)
     ap.add_argument("--role", required=True)
-    ap.add_argument("--region", default="ap-south-1")
+    ap.add_argument("--region", default="ap-southeast-2")
     a = ap.parse_args()
     import boto3
     from sagemaker.sklearn.estimator import SKLearn

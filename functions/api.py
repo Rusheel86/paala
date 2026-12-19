@@ -3,6 +3,7 @@ import json
 
 import answer
 import paala_common as pc
+import record
 from boto3.dynamodb.conditions import Key
 
 SIM = {"/sim/signup", "/sim/answer", "/sim/inbox"}
@@ -51,5 +52,7 @@ def handler(event, context=None):
         if method == "POST" and path == "/sim/answer":
             night = body.get("night") or _feedback_night(phone)   # default: the ringing feedback call
             r = answer.feedback(dict(body, simulated=True, **({"night": night} if night else {})))
+            if r["status"] == "ok":   # show the answer on the dashboard now; the forecast shift is refitted nightly
+                pc.s3_put_json("dashboard/latest.json", record.build_dashboard(pc.current_night())[0])
             return pc.response(200 if r["status"] == "ok" else 400, r)
     return pc.response(404, {"error": "not found"})

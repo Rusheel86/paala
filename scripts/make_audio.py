@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bucket")
-    ap.add_argument("--region", default="ap-south-1")
+    ap.add_argument("--region", default="ap-southeast-2")
     a = ap.parse_args()
     polly = boto3.client("polly", region_name=a.region)
     s3 = boto3.client("s3", region_name=a.region) if a.bucket else None

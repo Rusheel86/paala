@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PY = [sys.executable]
-SHELL = sys.platform == "win32"   # so `cdk` resolves to cdk.cmd
+SHELL = sys.platform == "win32"   # so `npx` resolves to npx.cmd
 
 
 def sh(cmd, cwd=ROOT):
@@ -19,7 +19,7 @@ def sh(cmd, cwd=ROOT):
 def deploy():
     sh(PY + ["-m", "ml.export"])
     shutil.copy(ROOT / "ml/export/model.json", ROOT / "functions/model.json")   # bundled fallback in the Lambda asset
-    sh(["cdk", "deploy", "--all", "--require-approval", "never"], ROOT / "infra")
+    sh(["npx", "cdk", "deploy", "--all", "--require-approval", "never"], ROOT / "infra")
 
 
 TARGETS = {
@@ -28,7 +28,7 @@ TARGETS = {
     "test": lambda: sh(PY + ["-m", "pytest", "-q"]),
     "demo-seed": lambda: sh(PY + ["scripts/demo_seed.py"]),
     "deploy": deploy,
-    "destroy": lambda: sh(["cdk", "destroy", "--all", "--force"], ROOT / "infra"),
+    "destroy": lambda: sh(["npx", "cdk", "destroy", "--all", "--force"], ROOT / "infra"),
 }
 
 if __name__ == "__main__":

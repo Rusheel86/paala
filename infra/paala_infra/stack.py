@@ -216,13 +216,19 @@ class PaalaStack(Stack):
                 allow_headers=["content-type"],
             ),
         )
+        # public demo API: a low throttle keeps a stray script from running up the bill
+        api.default_stage.node.default_child.default_route_settings = apigw.CfnStage.RouteSettingsProperty(
+            throttling_rate_limit=20, throttling_burst_limit=40)
         integ = apigw_int.HttpLambdaIntegration("ApiInteg", fn["Api"])
         for path, method in (("/dashboard", apigw.HttpMethod.GET), ("/sim/signup", apigw.HttpMethod.POST),
                              ("/sim/answer", apigw.HttpMethod.POST), ("/sim/inbox", apigw.HttpMethod.GET)):
             api.add_routes(path=path, methods=[method], integration=integ)
 
         # ---------------- Amplify Hosting (manual deployments) ----------------
-        app = amplify.CfnApp(self, "WebApp", name="paala-web", platform="WEB")
+        app = amplify.CfnApp(
+            self, "WebApp", name="paala-web", platform="WEB",
+            custom_rules=[amplify.CfnApp.CustomRuleProperty(source="/phone", target="/index.html", status="200")],
+        )
         amplify.CfnBranch(self, "WebBranch", app_id=app.attr_app_id, branch_name="main",
                           stage="PRODUCTION", enable_auto_build=False)
 

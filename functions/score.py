@@ -7,7 +7,9 @@ def handler(event, context=None):
     fc = pc.s3_get_json(f"forecasts/{night}.json")
     if fc is None:
         raise RuntimeError(f"no forecast for {night}")
-    model, cal = pc.load_model(), pc.load_calibration()
+    # a replayed past night uses the model that never saw that winter, so its risk is out-of-sample
+    model = (pc.s3_get_json("model/model_replay.json") if fc.get("source") == "replay" else None) or pc.load_model()
+    cal = pc.load_calibration()
     pins, tbl, scored, skipped = pc.pin_map(), pc.table("risk"), 0, []
     for pin, hourly in fc["locations"].items():
         feats = pc.night_features(hourly, night, pins[pin]["elevation_m"]) if pin in pins else None

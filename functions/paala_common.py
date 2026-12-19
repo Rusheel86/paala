@@ -210,7 +210,7 @@ def farmer_id(phone):
 
 # ---------------------------------------------------------------- AWS helpers
 def region():
-    return env("AWS_REGION") or env("AWS_DEFAULT_REGION") or "ap-south-1"
+    return env("AWS_REGION") or env("AWS_DEFAULT_REGION") or "ap-southeast-2"
 
 
 def table(key):

@@ -32,6 +32,9 @@ def fetch_forecast(pins=None, retries=3, past_days=1):
 
 def handler(event, context=None):
     night = (event or {}).get("night") or pc.current_night()
+    old = pc.s3_get_json(f"forecasts/{night}.json")
+    if old and old.get("source") == "replay":   # a replayed past night keeps its archived forecast
+        return {"night": night, "pins": len(old["locations"]), "source": "replay"}
     locs = fetch_forecast()
     pc.s3_put_json(f"forecasts/{night}.json", {"night": night, "source": "live",
                                                "fetched_at": pc.now_ist().isoformat(timespec="seconds"),

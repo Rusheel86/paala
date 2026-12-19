@@ -1,4 +1,4 @@
-"""Refit the per-PIN log-odds shift from all Feedback answers (Gaussian prior sd 1, as ml/feedback.py)."""
+"""Refit the per-PIN log-odds shift from all earlier Feedback answers (Gaussian prior sd 1, as ml/feedback.py)."""
 import paala_common as pc
 
 
@@ -8,6 +8,8 @@ def handler(event, context=None):
     by_pin = {}
     for f in pc.scan_all("feedback"):
         n = f["sk"].split("#")[0]
+        if n >= night:   # only answers from earlier nights may shape tonight's forecast
+            continue
         r = risk.get((f["pincode"], n))
         p = r["p_model"] if r else f.get("p_model")
         if p is None or f["answer"] not in (1, 2):
