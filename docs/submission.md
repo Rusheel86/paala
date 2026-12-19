@@ -43,4 +43,4 @@ Code: MIT, copyright 2026 Rusheel Sharma (`LICENSE`). Data: Open-Meteo (CC BY 4.
 - Live dashboard: https://main.d386j5dntxgc8c.amplifyapp.com
 - Phone simulator: https://main.d386j5dntxgc8c.amplifyapp.com/phone
 - Demo video: (link)
-- Repository: (link)
+- Repository: https://github.com/Rusheel86/paala
