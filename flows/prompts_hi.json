@@ -1,5 +1,5 @@
 {
-  "_note": "Fixed, human-reviewed prompt text. Not generated at run time. Played with Amazon Polly (Kajal, hi-IN, neural). 'en' is a reference translation for reviewers only.",
+  "_note": "Fixed prompt text, not yet reviewed by an agronomist. Not generated at run time. Played with Amazon Polly (Kajal, hi-IN, neural). 'en' is a reference translation for reviewers only.",
   "welcome": {
     "hi": "पाला चेतावनी सेवा में आपका स्वागत है। कृपया अपने गाँव का छह अंकों का पिन कोड दबाएँ।",
     "en": "Welcome to the Paala frost warning service. Please type your village's six-digit PIN code."

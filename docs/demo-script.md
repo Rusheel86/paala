@@ -1,7 +1,9 @@
 # Paala demo video script (3 minutes)
 
+Earlier draft. The final narration lives in `video/`.
+
 Target 3:00, under the 3-minute limit. Narration is about 390 words at a steady pace. Run on the phone simulator unless
-Amazon Connect is confirmed working (TODO(verify): Connect status on the day). Record the dashboard and simulator at
+Amazon Connect is confirmed working (it is not: this account denies Connect). Record the dashboard and simulator at
 1080p; keep the browser at the same zoom throughout.
 
 **Numbers that are simulated:** every farmer, sign-up, alert, answer and the dashboard's counts, shifts and
@@ -10,7 +12,7 @@ The dashboard badge says "Simulated data". The weather in the seed is real: arch
 (`scripts/demo_seed.py`). Tonight's live run places no calls (warm December), so do not rely on it for the demo. **Numbers that are real:** the backtest and station-test results and the pricing (all from the repo or
 AWS pages). Say "simulated" out loud where marked.
 
-Setup before recording: `uv run python tasks.py demo-seed` then `uv run python tasks.py local` (TODO(verify): commands),
+Setup before recording: `uv run python tasks.py demo-seed` then `uv run python tasks.py local`,
 dashboard open at `/`, simulator at `/phone` in a second tab, simulator phone number empty, call log cleared.
 
 ## 0:00 to 0:20  Hook

@@ -8,7 +8,7 @@
     <style>
       .box{fill:#f3f4f6;stroke:#4a5360;stroke-width:1.5}
       .ext{fill:#ffffff;stroke:#8a929e;stroke-width:1.5}
-      .sim{fill:#ffffff;stroke:#4a5360;stroke-width:1.5;stroke-dasharray:6 4}
+      .opt{fill:#f9fafb;stroke:#4a5360;stroke-width:1.5;stroke-dasharray:6 4}
       .chip{fill:#ffffff;stroke:#6b7480;stroke-width:1}
       .t{font-size:15px;font-weight:600;fill:#1f2630}
       .w{font-size:12.5px;fill:#4a5360}
@@ -26,18 +26,20 @@
   <text class="w" x="125" y="94" text-anchor="middle">Voice call and keypad only</text>
   <text class="w" x="125" y="110" text-anchor="middle">No app, no internet</text>
 
-  <rect class="box" x="20" y="190" width="210" height="90" rx="6"/>
-  <text class="t" x="125" y="222" text-anchor="middle">Amazon Connect</text>
-  <text class="w" x="125" y="246" text-anchor="middle">Places and takes the calls</text>
-  <text class="l" x="125" y="266" text-anchor="middle">sign-up, 6 PM alert, 8 AM question</text>
+  <rect class="opt" x="20" y="180" width="210" height="110" rx="6"/>
+  <text class="t" x="125" y="210" text-anchor="middle">Amazon Connect</text>
+  <text class="w" x="125" y="234" text-anchor="middle">Places and takes the calls</text>
+  <text class="l" x="125" y="256" text-anchor="middle">production path, not used today:</text>
+  <text class="l" x="125" y="272" text-anchor="middle">calls denied by account policy</text>
 
   <rect class="box" x="20" y="340" width="210" height="80" rx="6"/>
   <text class="t" x="125" y="372" text-anchor="middle">Amazon Polly</text>
-  <text class="w" x="125" y="396" text-anchor="middle">Reads fixed Hindi prompts aloud</text>
+  <text class="w" x="125" y="394" text-anchor="middle">Reads fixed Hindi prompts aloud</text>
+  <text class="l" x="125" y="410" text-anchor="middle">voiced all 8 prompts (Kajal, neural)</text>
 
-  <line class="e" x1="125" y1="120" x2="125" y2="190" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line class="d" x1="125" y1="120" x2="125" y2="180" marker-start="url(#a)" marker-end="url(#a)"/>
   <text class="l" x="135" y="160">phone call</text>
-  <line class="e" x1="125" y1="340" x2="125" y2="280" marker-end="url(#a)"/>
+  <line class="d" x1="125" y1="340" x2="125" y2="290" marker-end="url(#a)"/>
   <text class="l" x="135" y="318">audio</text>
 
   <!-- Scheduler -->
@@ -71,7 +73,7 @@
   <text class="l" x="320" y="364">recalibrate, fetch, score, select, call, record, morning, answer, api</text>
 
   <!-- Lambda <-> Connect -->
-  <path class="e" d="M300 336 H290 V235 H230" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path class="d" d="M300 336 H290 V235 H230" marker-start="url(#a)" marker-end="url(#a)"/>
   <text class="l" x="236" y="228">place call</text>
   <text class="l" x="236" y="252">answers</text>
 
@@ -96,17 +98,17 @@
   <text class="w" x="900" y="246">Forecasts, model.json, prompt audio</text>
   <text class="l" x="900" y="266">also dashboard/latest.json, calibration.json</text>
 
-  <rect class="box" x="880" y="340" width="290" height="80" rx="6"/>
+  <rect class="opt" x="880" y="340" width="290" height="80" rx="6"/>
   <text class="t" x="900" y="366">Amazon SageMaker</text>
-  <text class="w" x="900" y="386">Trains the model offline</text>
-  <text class="l" x="900" y="404">training job only, no endpoint</text>
-  <line class="e" x1="1025" y1="340" x2="1025" y2="290" marker-end="url(#a)"/>
+  <text class="w" x="900" y="386">Optional training job, not run</text>
+  <text class="l" x="900" y="404">model.json was trained locally (quota 0)</text>
+  <line class="d" x1="1025" y1="340" x2="1025" y2="290" marker-end="url(#a)"/>
   <text class="l" x="1035" y="320">model.json</text>
 
   <rect class="box" x="880" y="460" width="290" height="80" rx="6"/>
   <text class="t" x="900" y="486">Amazon CloudWatch</text>
   <text class="w" x="900" y="506">Alarm if a night fails</text>
-  <text class="l" x="900" y="524">metrics from Record, email via SNS</text>
+  <text class="l" x="900" y="524">metrics from Record, alarm to an SNS topic</text>
 
   <!-- bus from Lambda to right column -->
   <path class="e" d="M800 336 H840 M840 100 V500"/>
@@ -114,11 +116,14 @@
   <path class="e" d="M840 245 H880" marker-start="url(#a)" marker-end="url(#a)"/>
   <path class="e" d="M840 500 H880" marker-end="url(#a)"/>
 
+  <line class="e" x1="125" y1="420" x2="125" y2="560" marker-end="url(#a)"/>
+  <text class="l" x="135" y="495">prompt audio</text>
+
   <!-- Bottom row -->
-  <rect class="sim" x="20" y="560" width="210" height="80" rx="6"/>
+  <rect class="box" x="20" y="560" width="210" height="80" rx="6"/>
   <text class="t" x="125" y="590" text-anchor="middle">Phone simulator</text>
-  <text class="w" x="125" y="612" text-anchor="middle">Browser phone for the demo</text>
-  <text class="l" x="125" y="630" text-anchor="middle">stands in for Connect</text>
+  <text class="w" x="125" y="612" text-anchor="middle">Browser phone, in use today</text>
+  <text class="l" x="125" y="630" text-anchor="middle">same handlers via deliver_call()</text>
 
   <rect class="box" x="300" y="560" width="230" height="80" rx="6"/>
   <text class="t" x="415" y="590" text-anchor="middle">Amazon API Gateway</text>
@@ -130,15 +135,16 @@
   <text class="w" x="685" y="612" text-anchor="middle">Hosts the map dashboard</text>
   <text class="l" x="685" y="630" text-anchor="middle">static site, reads the API</text>
 
-  <line class="d" x1="230" y1="600" x2="300" y2="600" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line class="e" x1="230" y1="600" x2="300" y2="600" marker-start="url(#a)" marker-end="url(#a)"/>
   <line class="e" x1="570" y1="600" x2="530" y2="600" marker-end="url(#a)"/>
   <line class="e" x1="415" y1="560" x2="415" y2="376" marker-end="url(#a)" marker-start="url(#a)"/>
 
+  <text class="l" x="300" y="672">Deployed in ap-southeast-2 (Sydney). Open-Meteo is the forecast source.</text>
   <!-- legend -->
   <line class="e" x1="900" y1="610" x2="940" y2="610" marker-end="url(#a)"/>
-  <text class="l" x="950" y="614">production path</text>
+  <text class="l" x="950" y="614">in use today</text>
   <line class="d" x1="900" y1="632" x2="940" y2="632" marker-end="url(#a)"/>
-  <text class="l" x="950" y="636">demo alternative</text>
+  <text class="l" x="950" y="636">intended, not used today</text>
   <rect class="ext" x="900" y="650" width="40" height="16" rx="3"/>
   <text class="l" x="950" y="663">outside AWS</text>
 </svg>

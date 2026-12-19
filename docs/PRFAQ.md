@@ -1,7 +1,7 @@
 # Paala PR/FAQ
 
 Working-backwards document for a pilot. Numbers come from `docs/results.md`, `docs/feedback-results.md` and
-`docs/costs.md`; the README summarises this file. Items marked TODO(verify) are not yet checked.
+`docs/costs.md`; the README summarises this file. Open items are stated in the text as open.
 
 ## Press release
 
@@ -26,8 +26,8 @@ In a nine-winter backtest, Paala caught 41.7% of frost-risk nights with 0.68 fal
 41.7% and 0.77 for a plain rule that calls when the forecast minimum is 3 C or lower. The difference is within
 the noise of the test. Paala's probabilities are better calibrated (Brier score 0.0109 against 0.0211). In a test that used
 eight weather stations as stand-in farmers, recalibrating from their answers lowered the Brier score from 0.0522 to
-0.0448. Paala runs on Amazon Connect, Amazon Polly, AWS Step Functions, AWS Lambda, Amazon DynamoDB, Amazon S3 and
-Amazon SageMaker. The pilot has not yet called a real farmer.
+0.0448. Paala is deployed on AWS (Sydney region) with Amazon Polly, AWS Step Functions, AWS Lambda, Amazon DynamoDB, Amazon S3,
+API Gateway and Amplify. Connect and SageMaker training are written but not run. The pilot has not called a real farmer: Amazon Connect, the telephone path, is the intended production route and is not used today (an organisation policy on our AWS account denies every Connect call). A browser keypad phone runs the same handlers.
 
 ## Customer FAQ
 
@@ -47,17 +47,17 @@ simple rule. Do not rely on Paala alone.
 **Who hears my number?** The phone number is stored so we can call it, never printed in logs, and never shown on the
 dashboard. The dashboard shows PIN-level counts.
 
-**What does it cost me?** Not decided. TODO(verify): who pays for the calls (farmer, government or a sponsor).
+**What does it cost me?** Not decided; who pays for the calls (farmer, government or a sponsor) is an open question.
 
 ## Internal FAQ
 
 **What is the real cost per farmer per season?** Detail and sources: `docs/costs.md`. Across all 92 grid points a farmer
 gets about 3 calls a season: 0.85 warnings, 0.85 morning questions after warnings, 0.27 near-miss checks and one sign-up
 call (Sri Ganganagar pilot points: 1.08, 1.08, 0.33 and 1, so 3.5). Amazon Connect voice service at $0.038 per minute,
-billed per second, is $0.046 (pilot $0.051). Outbound telephony bills per second with a 60-second minimum per call, so 2.97
-minutes; the India per-minute rate was not found on AWS pages, so the total is **$0.046 + 2.97 x T** (pilot $0.051 + 3.49 x T),
+billed per second, is $0.050 (pilot $0.056). Outbound telephony bills per second with a 60-second minimum per call, so 2.97
+minutes; the India per-minute rate was not found on AWS pages, so the total is **$0.050 + 2.97 x T** (pilot $0.056 + 3.49 x T),
 where T is the telephony rate per minute, plus about $0.0002 for the rest of AWS (estimate). At 1,000 farmers voice
-service is about $46 a season; at 100,000 about $4,600, plus telephony.
+service is about $50 a season; at 100,000 about $5,000, plus telephony. Connect has placed no call from our account, so this is arithmetic from published rates. Prices are Sydney (where the stack is deployed) and Mumbai (production estimate); see `docs/costs.md`.
 
 **Why not ask everyone every morning?** The model must learn about frost it missed, which happens on nights Paala did
 not call. But calling every farmer would cost money and wear out their patience. So a random check goes only to
@@ -88,14 +88,27 @@ Rajasthan districts (92 grid points). Voice cost is linear in farmers. The curre
 the call list through Step Functions state, which needs a queue-based design beyond a pilot. Open-Meteo's free API is
 non-commercial; production needs a paid plan or another source.
 
-**What blocks a real launch?** (1) Amazon Connect: India number availability, outbound calling to Indian mobiles and
-the telephony rate. TODO(verify), being checked Saturday. (2) Indian rules for automated voice calls. TODO(verify).
-(3) Expert review of the Hindi text and the irrigation advice. (4) A field trial where real answers can be compared
-with the station and model results. (5) A forecast archive that matches the 17:30 forecast, because the backtest used
-later model runs.
+**What did the deployment show?** On AWS (Sydney): a `/phone` sign-up, a Step Functions replay of 13 January 2026, the phone
+rings, the Polly alert plays, the morning run asks, pressing 1 updates the dashboard at once, and re-running a night
+calls nobody twice. The replayed nights use a model that never saw winter 2025-26. On 11 Jan it called 273 simulated
+farmers and 182 of 207 answers were "no frost" (a false-alarm night). On 13 Jan it called 105 and 81 of 92 answers said
+frost; per reanalysis 5 of the 8 pilot grid points had a frost-risk night. Answers are simulated, so this shows the
+mechanism. It also showed a weakness: the corrections learned from 11 Jan lowered risk, and so calls, on 13 Jan. One night
+of answers can over-correct.
+
+**What blocks a real launch?** (1) Amazon Connect: it is denied on our account, so India number availability, outbound
+calling to Indian mobiles, the telephony rate, contact flows and the missed-call sign-up are all untested. (2) Indian
+rules for automated voice calls, not researched. (3) Expert review of the Hindi text and the irrigation advice. (4) A
+field trial where real answers can be compared with the station and model results. (5) A forecast archive that matches
+the 17:30 forecast, because the backtest used later model runs. (6) SageMaker training has not run (quota 0, increase
+pending); the model was trained locally with the same code.
 
 **What are the main risks?** A frost night with no call; a false alarm that teaches the farmer to ignore the phone;
 the proxy label hiding a bias that only field answers will show; and farmers reporting different things as "frost".
+
+## AI tools used
+
+Claude Code, with Claude Opus 5.5 and Claude Sonnet 5.5, wrote most of the code and documents under the author's direction. Amazon Polly voices the prompts and the demo video. Built from 17 December 2026 on.
 
 ## Sources
 
