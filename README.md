@@ -1,7 +1,7 @@
 # Paala: frost warnings by phone call
 
 **Live dashboard:** https://main.d386j5dntxgc8c.amplifyapp.com (phone simulator: `/phone`). Deployed in `ap-southeast-2`.
-**Demo video:** (link)
+**Demo video:** https://youtu.be/oniqIfK-ehI
 Built for WeMakeDevs Winter Hacks (AWS), 17 to 19 December 2026. More: `docs/PRFAQ.md`, `docs/submission.md`.
 
 ## Press release
