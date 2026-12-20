@@ -66,10 +66,16 @@ function narCaps(key, start) {
   const lines = []; let acc = '';
   for (const p of parts) { acc = acc ? acc + ' ' + p.trim() : p.trim(); if (acc.length > 50) { lines.push(acc); acc = ''; } }
   if (acc) lines.length && acc.length < 30 ? (lines[lines.length - 1] += ' ' + acc) : lines.push(acc);
+  if (n.starts) { // timed from the recorded words
+    let w = 0; const s = lines.map((l) => { const x = start + (w ? n.starts[w] : 0); w += l.split(/\s+/).length; return x; });
+    return lines.map((l, i) => ({ s: s[i], e: i + 1 < lines.length ? s[i + 1] : start + n.dur, en: l }));
+  }
   const tot = lines.reduce((s, l) => s + l.length, 0); let t = start; const out = [];
   for (const l of lines) { const d = n.dur * l.length / tot; out.push({ s: t, e: t + d, en: l }); t += d; }
   return out;
 }
+// when a word of a line is spoken, seconds from the start of that line
+const said = (key, word) => { const i = D.nar[key].text.split(/\s+/).findIndex((w) => w.replace(/[^\w-]/g, '') === word); if (i < 0) throw new Error(key + ': ' + word); return D.nar[key].starts[i]; };
 const nar = (sc, key, at) => { sc.audio.push({ file: `cache/nar/${key}.mp3`, s: at, in: 0, out: D.nar[key].dur, gain: 0 }); sc.caps.push(...narCaps(key, at)); return at + D.nar[key].dur; };
 const hin = (sc, id, at, inn, out, hi, en) => { sc.audio.push({ file: `../web/public/audio/${id}.mp3`, s: at, in: inn, out, gain: 0, fade: .12 }); sc.caps.push({ s: at, e: at + (out - inn), hi, en, tr: true }); };
 const tagEl = (parent, text, css) => { const e = h('div', css, parent, text); e.className = 'tag'; return e; };

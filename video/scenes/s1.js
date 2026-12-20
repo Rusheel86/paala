@@ -2,7 +2,7 @@
 function sceneHook() {
   const sc = { id: 'hook', audio: [], caps: [] };
   const root = sc.root = h('div', `background:${C.deep}`); root.className = 'scene';
-  const a = 0.4; let e = nar(sc, 'n1a', a); const b = e + .2; e = nar(sc, 'n1b', b); const c = e + .2; e = nar(sc, 'n1c', c);
+  const a = 0.4; let e = nar(sc, 'n1a', a); const b = e + .1; e = nar(sc, 'n1b', b); const c = e + .1; e = nar(sc, 'n1c', c);
   sc.dur = e + .4; sc.tb = b; sc.tc = c;
   const s = sv(root, `0 0 ${W} ${CH}`, `width:${W}px;height:${CH}px`);
   let r = 7;
@@ -72,8 +72,8 @@ function sceneHook() {
     root.querySelector('svg').style.opacity = t < sc.tc ? 1 - dim : 1 - lerp(dim, .88, ease(ramp(t, sc.tc - .4, sc.tc + .3)));
     card.style.opacity = ease(ramp(t, sc.tb - .2, sc.tb + .5)) * (1 - ease(ramp(t, sc.tc - .6, sc.tc - .1)));
     card.style.transform = `translateY(${(1 - ease(ramp(t, sc.tb - .2, sc.tb + .6))) * 24}px)`;
-    fix.style.opacity = ease(ramp(t, sc.tc, sc.tc + .5)); miss.style.opacity = ease(ramp(t, sc.tc + 2.6, sc.tc + 3.2)); ph.style.opacity = ease(ramp(t, sc.tc + 3.2, sc.tc + 3.8));
-    ph.style.transform = `translateX(${(1 - ease(ramp(t, sc.tc + 3.2, sc.tc + 3.9))) * 30}px)`;
+    fix.style.opacity = ease(ramp(t, sc.tc, sc.tc + .5)); miss.style.opacity = ease(ramp(t, sc.tc + said('n1c', 'What'), sc.tc + said('n1c', 'What') + .6)); ph.style.opacity = ease(ramp(t, sc.tc + said('n1c', 'What') + .6, sc.tc + said('n1c', 'What') + 1.2));
+    ph.style.transform = `translateX(${(1 - ease(ramp(t, sc.tc + said('n1c', 'What') + .6, sc.tc + said('n1c', 'What') + 1.3))) * 30}px)`;
   };
   return sc;
 }
@@ -91,7 +91,7 @@ function sceneTitle() {
   const t3 = h('div', `left:520px;top:670px;font-size:46px;font-weight:500;color:${C.sand}`, root, 'No app. No internet.');
   sc.update = (t) => {
     rr.forEach((c, i) => { const k = ((t * .5) + i / 3) % 1; c.setAttribute('r', 30 + k * 190); c.setAttribute('opacity', (1 - k) * .55); });
-    for (const [el, a, b] of [[mark, .3, .9], [t1, .5, 1.1], [t1h, .8, 1.4], [t2, 2.2, 2.9], [t3, 4.4, 5.0]]) { const k = ease(ramp(t, a, b)); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 18}px)`; }
+    for (const [el, a, b] of [[mark, .3, .9], [t1, .5, 1.1], [t1h, .8, 1.4], [t2, .4 + said('n2', 'A'), 1.1 + said('n2', 'A')], [t3, .4 + said('n2', 'No'), 1.0 + said('n2', 'No')]]) { const k = ease(ramp(t, a, b)); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 18}px)`; }
   };
   return sc;
 }

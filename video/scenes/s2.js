@@ -41,7 +41,7 @@ function sceneRun() {
   sc.caps.push({ s: 13.15, e: 13.15 + 2.7, hi: 'नमस्ते, यह पाला चेतावनी सेवा है।', en: 'Hello, this is the Paala frost warning service.', tr: true });
   sc.caps.push({ s: 13.15 + 2.7, e: 13.15 + 5.5, hi: 'आज रात पाला पड़ने की संभावना है।', en: 'Frost is likely tonight.', tr: true });
   sc.caps.push({ s: 13.15 + 5.5, e: 13.15 + 9.55, hi: 'शाम 6 से 8 बजे के बीच खेत में हल्की सिंचाई करें।', en: 'Lightly irrigate your field between 6 and 8 in the evening.', tr: true });
-  sc.dur = 23.2;
+  sc.dur = 22.95;
   const left = capView(root, cd, { x: 0, y: 70, w: 560, h: CH - 70 });
   left.win.style.borderRight = `2px solid ${C.line}`;
   const card = h('div', `left:590px;top:80px;width:1306px;height:806px;background:${C.panel};border:1.5px solid ${C.line};border-radius:8px;padding:26px 34px`, root);
@@ -78,13 +78,13 @@ function sceneMorning() {
   const root = sc.root = h('div', `background:${C.bg}`); root.className = 'scene';
   const cd = PH();
   nar(sc, 'n5', .3);
-  const map = [[0, 5.9, 104.5, 110.4], [5.9, 7.3, 110.4, 111.8], [7.3, 8.0, 115.1, 115.8], [8.0, 8.65, 115.8, 117.1], [8.65, 16.75, 117.1, 125.2], [16.75, 17.5, 125.2, 126.7], [17.5, 19.0, 126.7, 128.2]];
-  sc.audio.push({ file: 'cache/ring.wav', s: 5.9, in: 0, out: 1.4, gain: -4 });
+  const map = [[0, 5.3, 105.1, 110.4], [5.3, 6.7, 110.4, 111.8], [6.7, 7.4, 115.1, 115.8], [7.4, 8.05, 115.8, 117.1], [8.05, 16.15, 117.1, 125.2], [16.15, 16.9, 125.2, 126.7], [16.9, 18.4, 126.7, 128.2]];
+  sc.audio.push({ file: 'cache/ring.wav', s: 5.3, in: 0, out: 1.4, gain: -4 });
   const fbOut = outOf(map, 117.2);
   hin(sc, 'feedback', fbOut, 0, 8.04, 'नमस्ते, यह पाला सेवा है। क्या आज सुबह आपके खेत में पाला दिखा? हाँ के लिए 1, नहीं के लिए 2 दबाएँ।', 'Did you see frost in your field this morning? Press 1 for yes, 2 for no.');
   const thOut = outOf(map, 126.8);
   hin(sc, 'feedback_thanks', thOut + .05, 0, .84, 'धन्यवाद।', 'Thank you.');
-  sc.dur = 19.2;
+  sc.dur = 18.4;
   const vw = capView(root, cd, { x: 0, y: 70, w: W, h: CH - 70 });
   tagEl(root, 'Live on AWS: next-morning workflow', `left:24px;top:14px;background:${C.deep};color:#fff;border-color:${C.deep}`);
   sc.update = (t) => { vw.set(mp(map, t), CAMP); };

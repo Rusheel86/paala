@@ -2,8 +2,8 @@
 function sceneImpact() {
   const sc = { id: 'impact', audio: [], caps: [] };
   const root = sc.root = h('div', `background:${C.deep}`); root.className = 'scene';
-  const e = nar(sc, 'nImp', .4); const dur0 = D.nar.nImp.dur; sc.dur = e + .5;
-  const at = (f) => .4 + dur0 * f;
+  const e = nar(sc, 'nImp', .4); sc.dur = e + .5;
+  const at = (w) => .4 + said('nImp', w);
   let r = 11; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
   const half = (x0, right) => {
     const s = sv(root, '0 0 960 904', `left:${x0}px;width:960px;height:904px`);
@@ -50,13 +50,13 @@ function sceneImpact() {
   const fade = (el, a, b, dy = 12) => { const k = ease(ramp(sc._t, a, b)); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
   sc.update = (t) => {
     sc._t = t;
-    fade(fc, at(.14), at(.14) + .6); fade(pc, at(.38), at(.38) + .6);
-    const fr = ease(ramp(t, at(.24), at(.24) + 4)); Lh.frost.forEach((o) => o.f.setAttribute('opacity', clamp(fr * 1.6 - o.d * .5)));
-    fade(noW, at(.46), at(.46) + .6, 0); fade(chip, at(.66), at(.66) + .6, 0);
-    const pk = ramp(t, at(.38) + .3, at(.38) + .7); ph.style.opacity = pk * (Math.sin(t * 18) > 0 ? 1 : .6); ph.style.transform = `rotate(${pk * Math.sin(t * 30) * 5}deg)`;
-    const wk = ramp(t, at(.52), at(.52) + .5); Rh.water.forEach((w) => { w.setAttribute('opacity', wk * .9); w.setAttribute('stroke-dashoffset', -(t - at(.52)) * 120); });
-    fade(ready, at(.82), at(.82) + .6, 0);
-    ph.style.opacity = t > at(.52) ? Math.max(0, 1 - ramp(t, at(.52), at(.52) + .5)) : ph.style.opacity;
+    fade(fc, at('air'), at('air') + .6); fade(pc, at('Paala'), at('Paala') + .6);
+    const fr = ease(ramp(t, at('freezing'), at('freezing') + 4)); Lh.frost.forEach((o) => o.f.setAttribute('opacity', clamp(fr * 1.6 - o.d * .5)));
+    fade(noW, at('thirty-nine'), at('thirty-nine') + .6, 0); fade(chip, at('weather'), at('weather') + .6, 0);
+    const pk = ramp(t, at('Paala') + .3, at('Paala') + .7); ph.style.opacity = pk * (Math.sin(t * 18) > 0 ? 1 : .6); ph.style.transform = `rotate(${pk * Math.sin(t * 30) * 5}deg)`;
+    const wk = ramp(t, at('rang'), at('rang') + .5); Rh.water.forEach((w) => { w.setAttribute('opacity', wk * .9); w.setAttribute('stroke-dashoffset', -(t - at('rang')) * 120); });
+    fade(ready, at('evening'), at('evening') + .6, 0);
+    ph.style.opacity = t > at('rang') ? Math.max(0, 1 - ramp(t, at('rang'), at('rang') + .5)) : ph.style.opacity;
   };
   return sc;
 }

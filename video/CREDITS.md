@@ -9,7 +9,7 @@ Everything below is open source or an AWS service the project already uses. No s
 | JetBrains Mono | terminal panel | SIL OFL 1.1 (`fonts/OFL-JetBrainsMono.txt`) |
 | Playwright (`playwright-core`) + Chromium | headless capture of the live site, frame-by-frame rendering of the scene page | Apache-2.0 / BSD-style (Chromium) |
 | FFmpeg | encoding, audio mixing, loudness normalisation, loudness measurement | LGPL/GPL (used as a command-line tool) |
-| Amazon Polly (Kajal, neural, en-IN) | English narration | AWS service, used from the project's own account |
+| English narration | recorded by the author | own work |
 | Hindi prompts `web/public/audio/*.mp3` | the real prompts of the product (Polly, Kajal, hi-IN) | project's own files |
 | Ring tone | synthesised in `mix.py` (sine tones, no sample) | n/a |
 | OpenStreetMap contributors (map tiles seen in the dashboard recording) | dashboard map | ODbL, attribution shown in the recording and end card |

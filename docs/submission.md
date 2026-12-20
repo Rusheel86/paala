@@ -32,7 +32,7 @@ Cost per farmer per season (`docs/costs.md`): about 3 calls, Connect voice servi
 
 ## AI tools used
 
-Claude Code, with Claude Opus 5.5 and Claude Sonnet 5.5, wrote most of the code and documents under the author's direction. Amazon Polly voices the prompts and the demo video. Everything was built from 17 December 2026 on.
+Claude Code, with Claude Opus 5.5 and Claude Sonnet 5.5, wrote most of the code and documents under the author's direction. Amazon Polly voices the Hindi prompts; the author narrates the demo video. Everything was built from 17 December 2026 on.
 
 ## Credits and licence
 

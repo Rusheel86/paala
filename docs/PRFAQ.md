@@ -108,7 +108,7 @@ the proxy label hiding a bias that only field answers will show; and farmers rep
 
 ## AI tools used
 
-Claude Code, with Claude Opus 5.5 and Claude Sonnet 5.5, wrote most of the code and documents under the author's direction. Amazon Polly voices the prompts and the demo video. Built from 17 December 2026 on.
+Claude Code, with Claude Opus 5.5 and Claude Sonnet 5.5, wrote most of the code and documents under the author's direction. Amazon Polly voices the Hindi prompts; the author narrates the demo video. Built from 17 December 2026 on.
 
 ## Sources
 

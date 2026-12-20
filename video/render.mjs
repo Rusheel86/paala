@@ -25,10 +25,10 @@ if (cmd === 'timeline') {
   const p = await open(b); fs.mkdirSync('cache/stills', { recursive: true });
   for (const t of args.map(Number)) { await p.evaluate((t) => window.seek(t), t); await p.screenshot({ path: `cache/stills/t${String(t).padStart(6, '0')}.png` }); }
 } else if (cmd === 'frames') {
-  const nw = Number(args[0] || 4); const fps = 30;
+  const nw = Number(args[0] || 4); const fps = 30; const from = Math.floor(Number(args[1] || 0) * fps); // optional start (s): keep earlier frames
   const p0 = await open(b); const total = (await p0.evaluate(() => window.timeline())).total; await p0.context().close();
-  const n = Math.floor(total * fps); fs.rmSync('cache/frames', { recursive: true, force: true }); fs.mkdirSync('cache/frames', { recursive: true });
-  let next = 0; const t0 = Date.now();
+  const n = Math.floor(total * fps); if (!from) fs.rmSync('cache/frames', { recursive: true, force: true }); fs.mkdirSync('cache/frames', { recursive: true });
+  let next = from; const t0 = Date.now();
   await Promise.all(Array.from({ length: nw }, async () => {
     const p = await open(b);
     for (;;) { const i = next++; if (i >= n) break; await p.evaluate((t) => window.seek(t), i / fps); await p.screenshot({ path: `cache/frames/${String(i + 1).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 95 }); if (i % 300 === 0) console.log(i, '/', n, ((Date.now() - t0) / 1000).toFixed(0) + 's'); }

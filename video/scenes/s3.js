@@ -13,7 +13,7 @@ function sceneDash() {
   const root = sc.root = h('div', `background:${C.bg}`); root.className = 'scene';
   const cd = DS();
   nar(sc, 'n6a', .3); const tb = .3 + D.nar.n6a.dur + .4; let e = nar(sc, 'n6b', tb);
-  const cut = e + .35, td = cut + .1; e = nar(sc, 'n6d', td); const tc = e + .3; e = nar(sc, 'n6c', tc);
+  const cut = e + .2, td = cut + .1; e = nar(sc, 'n6d', td); const tc = e + .2; e = nar(sc, 'n6c', tc);
   const sw = cut + 1.1; // switch to "with farmer answers" while "lowered" is said
   const map = [[0, tb - .2, 2.0, 9.4], [tb - .2, cut, 9.4, 14.5], [cut, sw, 32.3, 33.4], [sw, sw + 1.6, 33.4, 35.0], [sw + 1.6, sw + 4.9, 35.0, 38.3], [sw + 4.9, 40, 38.3, 38.3]];
   sc.dur = e + .6;
@@ -43,7 +43,7 @@ function sceneQuiet() {
   const sc = { id: 'quiet', audio: [], caps: [] };
   const root = sc.root = h('div', `background:${C.bg}`); root.className = 'scene';
   const cd = DS();
-  nar(sc, 'n7', .4); sc.dur = 5.3;
+  const e = nar(sc, 'n7', .4); sc.dur = e + .6;
   const v = dashBands(root, cd);
   tagEl(root, 'Live from AWS: the night of 19 December', `left:24px;bottom:16px;z-index:5;background:${C.deep};color:#fff;border-color:${C.deep}`);
   sc.update = (t) => { v.set(mp([[0, 6.4, 38.0, 43.8]], t), { x: 0, y: 340, w: W }, [0, t > .6 ? 1 : 0, 0, 0, 0, 0]); };

@@ -2,7 +2,7 @@ function sceneArch() {
   const sc = { id: 'arch', audio: [], caps: [] };
   const root = sc.root = h('div', `background:${C.bg}`); root.className = 'scene';
   const tA = .4; let e = nar(sc, 'n8a', tA); const tB = e + .3; e = nar(sc, 'n8b', tB); const tC = e + .3; e = nar(sc, 'n8c', tC);
-  const tEv = tC + 1.6; sc.dur = tEv + 3.0;
+  const tEv = tC + 1.6; sc.dur = tEv + 2.1;
   const g = h('div', 'left:0;top:0;width:1920px;height:904px', root);
   const s = sv(g, `0 0 ${W} ${CH}`, `width:${W}px;height:${CH}px`);
   const parts = []; // {els, t0}
@@ -29,8 +29,8 @@ function sceneArch() {
   const brw = mk(1190, 640, 640, 190, 'Browser keypad phone', ['what runs today'], { fill: '#DCE9F0' });
   const ar = { a1: arrow(360, 275, 420, 275), a2: arrow(720, 275, 780, 275), a3: arrow(1160, 150, 1240, 150), a4: arrow(1160, 325, 1240, 325), a5: arrow(1160, 470, 1240, 480), a6: arrow(1540, 145, 1600, 145), a7: arrow(1730, 220, 1730, 290), a8: arrow(930, 470, 800, 640, '10 8'), a9: arrow(1010, 470, 1450, 640) };
   const lit = (els, t0, dur = .5) => parts.push({ els, t0, dur });
-  lit([eb], tA); lit([ar.a1, sfn], tA + 1.9); lit([ar.a2, lam, ...sq], tA + 3.5); lit([ar.a3, ddb], tB + .3); lit([ar.a4, pol], tB + 3.6);
-  lit([ar.a5, s3], tB + 4.4); lit([ar.a6, api, ar.a7, dash], tB + 5.0); lit([con, ar.a8], tB + 5.6); lit([brw, ar.a9], tB + 6.1); lit([stack, stackL], tC + .1);
+  lit([eb], tA); lit([ar.a1, sfn], tA + said('n8a', 'Step')); lit([ar.a2, lam, ...sq], tA + said('n8a', 'nine')); lit([ar.a3, ddb], tB + .3); lit([ar.a4, pol], tB + said('n8b', 'Polly'));
+  lit([ar.a5, s3], tB + said('n8b', 'fixed')); lit([ar.a6, api, ar.a7, dash], tB + said('n8b', 'prompts')); lit([con, ar.a8], tB + said('n8b', 'never')); lit([brw, ar.a9], tB + said('n8b', 'never') + .5); lit([stack, stackL], tC + .1);
   // evidence: terminal and CloudWatch, shown together
   const ev = h('div', 'left:0;top:0;width:1920px;height:904px;background:' + C.bg + ';opacity:0', root);
   const term = h('div', `left:50px;top:50px;width:1010px;height:804px;background:#0B1B30;border-radius:10px;padding:34px 38px`, ev);
@@ -68,7 +68,7 @@ function sceneArch() {
 function sceneResults() {
   const sc = { id: 'results', audio: [], caps: [] };
   const root = sc.root = h('div', `background:${C.bg}`); root.className = 'scene';
-  nar(sc, 'n9a', .4); nar(sc, 'n9b', 8.2); sc.dur = 8.2 + D.nar.n9b.dur + .7;
+  const tB = nar(sc, 'n9a', .4) + .35; sc.dur = nar(sc, 'n9b', tB) + .7;
   const card = (x, title, sub) => { const c = h('div', `left:${x}px;top:70px;width:850px;height:760px;background:${C.panel};border:1.5px solid ${C.line};border-radius:10px;padding:32px 40px;opacity:0`, root); h('div', `font-size:44px;font-weight:700;color:${C.deep}`, c, title); h('div', `font-size:30px;color:${C.mu};margin-top:2px;line-height:1.25`, c, sub); return c; };
   const A = card(70, 'Frost-risk nights caught', 'Nine winters, 92 grid points, leave-one-winter-out');
   const B = card(1000, 'Forecast error', 'Brier score, lower is better');
@@ -78,7 +78,6 @@ function sceneResults() {
   const b1 = row(B, 200, 'Paala, forecast only', C.sandd, '0.0522'), b2 = row(B, 450, 'With local farmer answers', C.blue, '0.0448');
   const pct = h('div', `right:40px;top:28px;font-size:60px;font-weight:700;color:${C.blue};text-align:right;line-height:1.1;opacity:0`, B, '14% lower');
   h('div', `left:40px;bottom:30px;font-size:28px;color:${C.mu};line-height:1.25;width:770px`, B, 'Test on 8 real weather stations standing in for farmers, 43 station-winters.');
-  const tB = 8.2;
   sc.update = (t) => {
     const ka = ease(ramp(t, .3, .9)); A.style.opacity = ka; A.style.transform = `translateY(${(1 - ka) * 20}px)`;
     const kb = ease(ramp(t, tB - .2, tB + .4)); B.style.opacity = kb; B.style.transform = `translateY(${(1 - kb) * 20}px)`;
@@ -96,14 +95,14 @@ function sceneResults() {
 function sceneEnd() {
   const sc = { id: 'end', audio: [], caps: [] };
   const root = sc.root = h('div', `background:${C.deep}`); root.className = 'scene';
-  const e = nar(sc, 'n10', .5); sc.dur = e + 1.5;
+  const e = nar(sc, 'n10', .5); sc.dur = e + 1.2;
   const mark = h('div', `left:140px;top:150px;width:130px;height:130px;border-radius:12px 42px 12px 42px;background:${C.ice};color:${C.deep};font-size:82px;font-weight:700;display:grid;place-items:center`, root, 'पा');
   const t1 = h('div', `left:310px;top:120px;font-size:150px;font-weight:700;color:#fff;line-height:1.1`, root, 'Paala');
   const t2 = h('div', `left:140px;top:360px;font-size:70px;font-weight:600;color:${C.ice}`, root, 'One call, only when it matters.');
   const t3 = h('div', `left:140px;top:520px;font-size:60px;font-weight:600;color:#fff`, root, 'github.com/Rusheel86/paala');
-  const t4 = h('div', `left:140px;top:680px;font-size:34px;font-weight:500;color:${C.sand};line-height:1.5`, root, 'Voice: Amazon Polly. Weather: Open-Meteo. Map: OpenStreetMap contributors.<br>Built for WeMakeDevs Winter Hacks, with AWS.');
+  const t4 = h('div', `left:140px;top:680px;font-size:34px;font-weight:500;color:${C.sand};line-height:1.5`, root, 'Hindi call voice: Amazon Polly. Weather: Open-Meteo. Map: OpenStreetMap contributors.<br>Built for WeMakeDevs Winter Hacks, with AWS.');
   sc.update = (t) => {
-    for (const [el, a] of [[mark, .1], [t1, .2], [t2, 1.4], [t3, e - .6], [t4, e - .2]]) { const k = ease(ramp(t, a, a + .6)); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 16}px)`; }
+    for (const [el, a] of [[mark, .1], [t1, .2], [t2, 1.4], [t3, 2.2], [t4, 3.0]]) { const k = ease(ramp(t, a, a + .6)); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 16}px)`; }
   };
   return sc;
 }
