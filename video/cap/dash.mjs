@@ -1,0 +1,17 @@
+import { launch, newRec, sleep, SITE } from './lib.mjs';
+import fs from 'node:fs';
+const b = await launch();
+const r = await newRec(b, 'dash', 1440, 1500);
+const { page } = r; const kp = [];
+const kpis = async (label) => { const t = await page.locator('.kpis').innerText(); kp.push({ label, kpis: t.replace(/\n+/g, ' | ') }); r.ev('kpis', { label }); };
+await page.goto(SITE + '/'); await r.start(); await sleep(7500); await kpis('tonight_live');
+r.ev('mark', { m: 'feed' });
+await r.click('[aria-label="View night 2026-01-11"]', { ms: 900 }); r.ev('night', { n: '11' }); await sleep(2500); await kpis('11');
+await r.click('button:has-text("Forecast model only")'); r.ev('toggle', { m: 'model' }); await sleep(3000);
+await r.click('button:has-text("With farmer answers")'); r.ev('toggle', { m: 'final' }); await sleep(2500);
+await r.click('[aria-label="View night 2026-01-13"]', { ms: 900 }); r.ev('night', { n: '13' }); await sleep(2500); await kpis('13');
+await r.click('button:has-text("Forecast model only")'); r.ev('toggle', { m: 'model' }); await sleep(3000);
+await r.click('button:has-text("With farmer answers")'); r.ev('toggle', { m: 'final' }); await sleep(2500);
+await r.click('button:has-text("Back to tonight")', { ms: 900 }); r.ev('tonight'); await sleep(4500); await kpis('tonight');
+await r.stop(); fs.writeFileSync('cache/cap/dash_kpis.json', JSON.stringify(kp, null, 1)); console.log(JSON.stringify(kp, null, 1));
+await b.close();

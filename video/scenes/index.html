@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mukta;font-weight:400;src:url(../fonts/Mukta-Regular.ttf)}
+@font-face{font-family:Mukta;font-weight:500;src:url(../fonts/Mukta-Medium.ttf)}
+@font-face{font-family:Mukta;font-weight:600;src:url(../fonts/Mukta-SemiBold.ttf)}
+@font-face{font-family:Mukta;font-weight:700;src:url(../fonts/Mukta-Bold.ttf)}
+@font-face{font-family:'Noto Sans Devanagari';font-weight:100 900;src:url(../fonts/NotoSansDevanagari.ttf)}
+@font-face{font-family:'JetBrains Mono';font-weight:100 800;src:url(../fonts/JetBrainsMono.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#E7EDEF;font-family:Mukta,'Noto Sans Devanagari',sans-serif;color:#17262E}
+#stage{background:#0E2A4F;position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+.scene{position:absolute;left:0;top:0;width:1920px;height:904px;overflow:hidden;display:none}
+.abs{position:absolute}
+.hi{font-family:'Noto Sans Devanagari',Mukta,sans-serif}
+#band{position:absolute;left:0;top:904px;width:1920px;height:176px;background:#0E2A4F;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 90px;border-top:3px solid #1F5784}
+#band .hi{font-size:34px;color:#B4D3E2;line-height:1.35;font-weight:500}
+#band .en{font-size:37px;line-height:1.28;font-weight:500}
+#band .en.small{font-size:34px;color:#DCE7EC}
+.tag{position:absolute;font-size:28px;font-weight:600;padding:6px 18px;border-radius:999px;background:#FFE9BF;color:#8A4B00;border:1.5px solid #E0A43A;white-space:nowrap}
+.card{position:absolute;background:#F7F9F9;border:1.5px solid #C5D1D6;border-radius:8px}
+.mono{font-family:'JetBrains Mono',monospace}
+.cap-win{position:absolute;overflow:hidden;background:#E7EDEF}
+.world{position:absolute;left:0;top:0;transform-origin:0 0}
+.world img{position:absolute;left:0;top:0;display:block}
+.cur{position:absolute;width:40px;height:40px;margin:-4px 0 0 -4px}
+.rip{position:absolute;border:5px solid #1F5784;border-radius:50%;width:20px;height:20px;margin:-10px 0 0 -10px;opacity:0}
+.hl{position:absolute;border:5px solid #E0A43A;border-radius:6px;opacity:0}
+</style></head><body><div id="stage"></div><div id="band"></div>
+<script src="core.js"></script><script src="s1.js"></script><script src="s2.js"></script><script src="s3.js"></script><script src="s4.js"></script><script src="s5.js"></script><script src="main.js"></script></body></html>

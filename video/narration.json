@@ -1,0 +1,22 @@
+{
+ "n10": "About two calls per farmer, per season. <P/>. One call, only when it matters.",
+ "n1a": "On a clear winter night in north-west India, the ground can freeze while the air still reads a few degrees above zero. Farmers call it <p/>.",
+ "n1b": "In January 2023, farmers in Punjab reported thirty to forty per cent damage in some potato fields.",
+ "n1c": "They already know the fix: light irrigation that evening. What is missing is a warning, for their own village, on the phone they already have.",
+ "n2": "This is <P/>. A frost warning that arrives as a phone call. No app. No internet.",
+ "n3a": "This is the live system on AWS. Phone calling through Amazon Connect is blocked on our student account, so this keypad phone in the browser runs the same call flow.",
+ "n3b": "The farmer calls, types a PIN code, and picks a crop.",
+ "n4a": "To show a cold night, we replay the real forecast from the thirteenth of January 2026. Step Functions scores twenty-eight PIN codes, picks the farmers at risk, and the phone rings.",
+ "n5": "Next morning, one question: did you see frost? One for yes, two for no.",
+ "n6a": "The answer reaches the dashboard straight away. Every farmer is a weather station. The farmers here are simulated. The weather is real.",
+ "n6b": "On the eleventh of January the model called {N11} farmers, and most answered: no frost.",
+ "n6c": "Two nights later, it called {N13}, and {Y13} of {A13} answers said frost.",
+ "n6d": "Those answers lowered the forecast in their villages.",
+ "n7": "And tonight? It is mild, so <P/> calls nobody. That is the point.",
+ "n8a": "EventBridge starts the run at five thirty every evening. Step Functions drives nine small Lambda functions.",
+ "n8b": "DynamoDB makes sure nobody is called twice for the same night. Polly speaks fixed Hindi prompts, never generated text.",
+ "n8c": "One CDK deploy, and nothing sits running between calls.",
+ "n9a": "Does it work? Over nine winters, the model alone only ties a simple temperature rule. What helps is the feedback.",
+ "n9b": "Tested on eight real weather stations, learning from local answers cut the forecast error by fourteen per cent.",
+ "nImp": "Take PIN code three three five, seven one one, on that night. The air forecast stayed above freezing, at two point seven degrees. From that forecast, Paala put the frost risk at thirty-nine per cent, and rang. The weather record later marked it a frost-risk night. That is an evening to act."
+}

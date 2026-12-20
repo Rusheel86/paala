@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const exe = process.env.USERPROFILE + '/AppData/Local/ms-playwright/chromium-1223/chrome-win64/chrome.exe';
+const b = await chromium.launch({ executablePath: exe, headless: true });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 1500 }, deviceScaleFactor: 4/3 });
+const p = await ctx.newPage();
+await p.goto('https://main.d386j5dntxgc8c.amplifyapp.com/'); await p.waitForTimeout(8000);
+await p.screenshot({ path: 'cache/dashfull.png' });
+console.log(await p.evaluate(()=>document.documentElement.scrollHeight));
+console.log(await p.$$eval('[aria-label^="View night"]', e=>e.map(x=>x.getAttribute('aria-label')+' '+JSON.stringify(x.getBoundingClientRect()))));
+await b.close();
